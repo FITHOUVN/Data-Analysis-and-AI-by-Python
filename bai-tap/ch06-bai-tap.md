@@ -4,6 +4,8 @@
 
 Tài liệu này đi kèm sách *Phân tích dữ liệu và triển khai mô hình AI với Python*. Mã nguồn chạy được và dữ liệu mẫu nằm ở [`du-an-ptdl/`](https://github.com/FITHOUVN/Data-Analysis-and-AI-by-Python/tree/main/du-an-ptdl).
 
+Thang `★` và mã `MTS` ở đầu đề mỗi bài giải thích ở [`bai-tap/README.md`](https://github.com/FITHOUVN/Data-Analysis-and-AI-by-Python/blob/main/bai-tap/README.md).
+
 ---
 
 Mọi bài làm trên bảng 3.012 dòng của Chương 4, chia `test_size=0.2, random_state=42, stratify=y`, lớp

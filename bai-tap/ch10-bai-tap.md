@@ -4,6 +4,8 @@
 
 Tài liệu này đi kèm sách *Phân tích dữ liệu và triển khai mô hình AI với Python*. Mã nguồn chạy được và dữ liệu mẫu nằm ở [`du-an-ptdl/`](https://github.com/FITHOUVN/Data-Analysis-and-AI-by-Python/tree/main/du-an-ptdl).
 
+Thang `★` và mã `MTS` ở đầu đề mỗi bài giải thích ở [`bai-tap/README.md`](https://github.com/FITHOUVN/Data-Analysis-and-AI-by-Python/blob/main/bai-tap/README.md).
+
 ---
 
 Mọi bài làm trên dịch vụ bọc mô hình `models/ch08-mo-hinh-trien-khai.joblib` (10,0 KB) với ngưỡng 0,2727104755205902 đọc từ `models/ch08-ho-so-trien-khai.json`, trên lô 40 dòng `data/raw/ch09-lo-moi.csv`, nhãn thật ở `data/raw/ch09-lo-moi-nhan-that.csv`, và lô có lỗi `data/raw/ch09-lo-loi.csv`. Từ tầng hai trở lên nộp mã nguồn, dòng lệnh đã gõ, **mã trạng thái** của từng lời gọi và thân phản hồi.

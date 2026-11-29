@@ -4,6 +4,8 @@
 
 Tài liệu này đi kèm sách *Phân tích dữ liệu và triển khai mô hình AI với Python*. Mã nguồn chạy được và dữ liệu mẫu nằm ở [`du-an-ptdl/`](https://github.com/FITHOUVN/Data-Analysis-and-AI-by-Python/tree/main/du-an-ptdl).
 
+Thang `★` và mã `MTS` ở đầu đề mỗi bài giải thích ở [`bai-tap/README.md`](https://github.com/FITHOUVN/Data-Analysis-and-AI-by-Python/blob/main/bai-tap/README.md).
+
 ---
 
 Mọi bài làm trên bảng 3.012 dòng của Chương 4, chia `test_size=0.2, random_state=42, stratify=y`, lớp dương là “Không đạt”; từ tầng hai trở lên nộp mã nguồn và kết quả in ra. Mô hình mặc định là `LogisticRegression(max_iter=1000)` và `RandomForestClassifier(n_estimators=200, random_state=42)`; mọi phép xác thực chéo khai đủ `n_splits`, `shuffle`, `random_state`. Câu hỏi “thay đổi này có ảnh hưởng không” phải in đủ **ba con số**: số ca đổi nhãn trên tổng, mức lệch lớn nhất, lệch của độ đo tổng hợp. Câu hỏi “hai cấu hình có khác nhau thật không” cần đo chênh lệch ghép cặp theo từng phần, đọc độ lớn và độ bất định; số lần cùng dấu chỉ mô tả tính ổn định; không so chênh lệch trung bình với độ lệch chuẩn giữa các phần, và không xem hai khoảng một độ lệch chuẩn có chồng nhau hay không.

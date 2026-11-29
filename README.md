@@ -23,7 +23,8 @@ du-an-ptdl/          dự án mẫu hoàn chỉnh, đúng cây thư mục
 cong-cu/
 └── sinh_du_lieu.py  chương trình sinh bộ dữ liệu mô phỏng của sách
 
-bai-tap/             đề bài tập bốn tầng, một tệp mỗi chương (chương 2 tới 10)
+bai-tap/             đề bài tập bốn tầng, một tệp mỗi chương (chương 2 tới 10);
+                     README giải thích thang ★ và bảy mục tiêu của sách (MTS)
 tai-lieu-kem/        tài liệu kèm sách chính, một tệp mỗi chương (chương 1 tới 11):
                      đáp án luyện tập, tài liệu đọc thêm, thực hành với AI,
                      chú giải các đoạn mã trích
@@ -36,6 +37,7 @@ tai-lieu-kem/        tài liệu kèm sách chính, một tệp mỗi chương (
 | đoạn mã `**▪ Mã N.k.**`, muốn xem trọn chương trình | `du-an-ptdl/code/` |
 | dòng `# ...` đánh dấu chỗ đã lược | `tai-lieu-kem/chNN.md`, mục *Chú giải các đoạn mã trích* |
 | mục `N.k. Bài tập` | `bai-tap/chNN-bai-tap.md` |
+| thang `★` hoặc mã `MTS` ở đầu đề một bài | `bai-tap/README.md` |
 | khối `✓ Luyện tập N.k`, muốn đối chiếu đáp án | `tai-lieu-kem/chNN.md`, mục *Đáp án luyện tập* |
 | khối `◈ Học cùng AI` | `tai-lieu-kem/chNN.md`, mục *Thực hành với AI* |
 | muốn đọc thêm về một chủ đề | `tai-lieu-kem/chNN.md`, mục *Tài liệu đọc thêm* |
