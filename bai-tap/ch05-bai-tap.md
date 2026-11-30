@@ -155,7 +155,7 @@ Tự kiểm: R² hai tập 0,7802 và 0,6938; $SSE$ 974,49; trung vị sai số 
 
 **Bài 5.11** (★★ · MTS4 · ~60 phút · Kiến thức: mục 5.4.3, 5.5.1 · dạng: viết mã) **[HTTT]**
 
-Ví dụ 5.4 chọn giữa mô hình tuyến tính và rừng ngẫu nhiên. Làm lại cho cặp mô hình tuyến tính và cây
+Ví dụ 5.5 chọn giữa mô hình tuyến tính và rừng ngẫu nhiên. Làm lại cho cặp mô hình tuyến tính và cây
 chặn quá khớp. (a) Đi đủ sáu bước Quy trình 5.7, in kết quả và phép tự kiểm của từng bước. (b) Thêm hai
 con số nghiệp vụ: số cặp dự đoán lệch quá 1 điểm, và số sinh viên bị hai mô hình xếp về hai phía ngưỡng
 đạt 4,0. (c) Áp bước 1 và 2 Quy trình 5.8 cho cả hai mô hình: in phần dư trung bình toàn tập, rồi **hai**
