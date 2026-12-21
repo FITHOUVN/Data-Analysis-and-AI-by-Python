@@ -33,7 +33,7 @@ def chia_ba_tap(X: pd.DataFrame, y: pd.Series) -> None:
     """Chia 60/20/20 bằng hai lần gọi train_test_split."""
     X_con, X_te, y_con, y_te = train_test_split(X, y, test_size=0.2, random_state=42)
     X_tr, X_kd, y_tr, y_kd = train_test_split(X_con, y_con, test_size=0.25, random_state=42)
-    for ten, phan in (("huấn luyện", X_tr), ("kiểm định", X_kd), ("kiểm tra", X_te)):
+    for ten, phan in (("huấn luyện", X_tr), ("kiểm định", X_kd), ("kiểm thử", X_te)):
         print("%-12s %5d dòng = %5.1f%%" % (ten, len(phan), len(phan) / len(X) * 100))
     print("Tổng:", len(X_tr) + len(X_kd) + len(X_te),
           "| tập còn lại sau lần chia một:", len(X_con))
@@ -56,9 +56,9 @@ def doi_hat_ngau_nhien(X: pd.DataFrame, y: pd.Series) -> None:
 
 
 def phan_tang(d: pd.DataFrame) -> None:
-    """Tỉ lệ lớp 'Không đạt' trong tập kiểm tra, chia ngẫu nhiên và chia phân tầng."""
+    """Tỉ lệ lớp 'Không đạt' trong tập kiểm thử, chia ngẫu nhiên và chia phân tầng."""
     y_nhan = d["ket_qua"]
-    print("Tỉ lệ 'Không đạt' trên toàn bộ 3.012 dòng: %.2f%%"
+    print("Tỉ lệ 'Không đạt' trên toàn bộ 3,012 dòng: %.2f%%"
           % (float((y_nhan == "Không đạt").mean()) * 100))
     for ten, tang in (("ngẫu nhiên", None), ("phân tầng", y_nhan)):
         ty_le = []

@@ -3,10 +3,10 @@
 Chạy từ gốc dự án:
     python code/80_do_thien_lech.py
 
-Mô hình dùng ở đây là hồi quy tuyến tính dự đoán `diem_cuoi_ky`, khớp trên TOÀN BỘ
-3.012 dòng đã làm sạch. Không chia tập, vì câu hỏi của mục 11.5 không phải "mô hình dự
-đoán tốt tới đâu trên dữ liệu chưa gặp" mà "mô hình đối xử với hai nhóm khác nhau thế nào",
-và nhóm nhỏ nhất chỉ còn 12 dòng nếu lấy 20% làm tập kiểm tra.
+Mô hình dùng ở đây là hồi quy tuyến tính dự đoán `diem_cuoi_ky`. Mỗi dòng trong 3,012 dòng
+đã làm sạch nhận một dự đoán NGOÀI MẪU bằng `cross_val_predict` năm phần: dòng thuộc phần nào
+thì được dự đoán bởi mô hình khớp trên bốn phần còn lại. Nhờ vậy nhóm nhỏ nhất vẫn giữ đủ 58
+dòng để đo; nếu lấy 20% làm tập kiểm thử thì nhóm đó chỉ còn khoảng 12 dòng.
 """
 import math
 import sys
@@ -17,7 +17,7 @@ import pandas as pd
 from sklearn.compose import ColumnTransformer
 from sklearn.linear_model import LinearRegression, LogisticRegression
 from sklearn.metrics import accuracy_score, mean_absolute_error, roc_auc_score
-from sklearn.model_selection import cross_val_predict
+from sklearn.model_selection import StratifiedKFold, cross_val_predict
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
@@ -34,12 +34,25 @@ NGUONG_DAT = 4.0
 SO_LAN_LAY_LAI = 2000
 
 
-def khop_va_du_doan(bang, cot_pl):
+def chia_nam_phan(bang):
+    """Năm phần có xáo trộn, phân tầng theo `ket_qua` vì `diem_cuoi_ky` là biến liên tục."""
+    chia = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
+    return list(chia.split(bang, bang["ket_qua"]))
+
+
+def khop_va_du_doan(bang, cot_pl, ngoai_mau=True):
+    """Dự đoán ngoài mẫu cho mọi dòng; bộ chuẩn hóa và bộ mã hóa khớp lại trong từng phần.
+
+    `ngoai_mau=False` dự đoán lại chính các dòng đã khớp, chỉ dùng để đo mức lạc quan.
+    """
     tien = ColumnTransformer([("so", StandardScaler(), COT_SO),
                               ("pl", OneHotEncoder(handle_unknown="ignore"), cot_pl)])
     ong = Pipeline([("tien", tien), ("mo_hinh", LinearRegression())])
     cot = COT_SO + cot_pl
-    return ong.fit(bang[cot], bang["diem_cuoi_ky"]).predict(bang[cot])
+    if not ngoai_mau:
+        return ong.fit(bang[cot], bang["diem_cuoi_ky"]).predict(bang[cot])
+    return cross_val_predict(ong, bang[cot], bang["diem_cuoi_ky"],
+                             cv=chia_nam_phan(bang))
 
 
 def khoang_tin_cay(sai_so, bo_sinh):
@@ -139,7 +152,7 @@ def ti_le_ket_qua_theo_nhom(bang, cot_nhom, lop_duong="Không đạt"):
 
 
 def main():
-    print("Lưu ý: đo trong mẫu huấn luyện; không suy rộng thành hiệu năng hoặc công bằng ngoài mẫu.")
+    print("Mọi sai số dưới đây tính trên dự đoán ngoài mẫu, đánh giá chéo năm phần.")
     bang = pd.read_csv(VAO / "du-lieu-sach.csv")
     bo_sinh = np.random.default_rng(20260101)
 
@@ -159,6 +172,18 @@ def main():
     for delta in (0.0750, 0.1500):
         print("     cỡ nhóm cần để khoảng tin cậy hẹp hơn %.4f điểm: n >= %d"
               % (delta, int(np.ceil((2 * 1.96 * sai_so.std(ddof=1) / delta) ** 2))))
+
+    print("-- 11.5.2 cùng phép đo trên chính dữ liệu đã khớp, để thấy mức lạc quan")
+    trong_mau = khop_va_du_doan(bang, COT_PL, ngoai_mau=False)
+    for cot in ["vua_lam_vua_hoc", "gioi_tinh"]:
+        for muc, vi_tri in bang.groupby(cot).indices.items():
+            that = bang["diem_cuoi_ky"].to_numpy()[vi_tri]
+            mae_trong = np.abs(trong_mau[vi_tri] - that).mean()
+            mae_ngoai = np.abs(co_nhom[vi_tri] - that).mean()
+            print("     %-10s n=%5d  MAE trong mẫu %.4f | ngoài mẫu %.4f | chênh %+.4f"
+                  " | lệch trong mẫu %+.4f"
+                  % (muc, len(vi_tri), mae_trong, mae_ngoai, mae_ngoai - mae_trong,
+                     (trong_mau[vi_tri] - that).mean()))
 
     print("-- 11.5.3 cùng mô hình, cùng dữ liệu, BỎ ba thuộc tính nhóm")
     in_bang("vua_lam_vua_hoc", bang_theo_nhom(bang, bo_nhom, "vua_lam_vua_hoc", bo_sinh))
@@ -189,7 +214,7 @@ def main():
               % (xuong, tren))
 
     auc, acc, da_so = co_doan_duoc_nhom_khong(bang, "vua_lam_vua_hoc")
-    print("  đoán lại `vua_lam_vua_hoc` từ các đặc trưng còn lại, xác thực chéo 5 phần:"
+    print("  đoán lại `vua_lam_vua_hoc` từ các đặc trưng còn lại, đánh giá chéo 5 phần:"
           " AUC %.4f | accuracy %.4f | tỉ lệ lớp đa số %.4f" % (auc, acc, da_so))
 
 

@@ -70,7 +70,7 @@ def phi_tuyen(X_tr, X_te, y_tr, y_te, du_goc) -> None:
 
 
 def mot_dong_ngoai_lai(X_tr, X_te, y_tr, y_te, tien, du_goc) -> None:
-    """Thêm đúng một dòng có giá trị canh 99999 vào tập huấn luyện."""
+    """Thêm đúng một dòng có giá trị đánh dấu 99999 vào tập huấn luyện."""
     X_xau = pd.concat([X_tr, X_tr.iloc[[0]]], ignore_index=True)
     X_xau.loc[len(X_xau) - 1, "tong_thoi_luong_phut"] = 99999
     y_xau = pd.concat([y_tr, pd.Series([0.0])], ignore_index=True)
@@ -84,7 +84,7 @@ def mot_dong_ngoai_lai(X_tr, X_te, y_tr, y_te, tien, du_goc) -> None:
 
 
 def chan_ve_mien(y_te, du_goc) -> None:
-    """Chặn dự đoán về miền hợp lệ của biến mục tiêu, tức thang điểm từ 0,0 tới 10,0."""
+    """Chặn dự đoán về miền hợp lệ của biến mục tiêu, tức thang điểm từ 0.0 tới 10.0."""
     ngoai = (du_goc < 0.0) | (du_goc > 10.0)
     print("Dự đoán rơi ngoài thang điểm: %d/%d"
           % (int(ngoai.sum()), len(du_goc)))

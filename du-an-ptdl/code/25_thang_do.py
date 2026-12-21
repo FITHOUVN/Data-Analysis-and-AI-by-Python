@@ -53,6 +53,23 @@ def knn_truoc_va_sau(d: pd.DataFrame) -> None:
     print("đã chuẩn hóa   : R2 = %.4f" % r2_score(y_te, chuan.predict(bo.transform(X_te))))
 
 
+def do_theo_ti_so(d: pd.DataFrame) -> None:
+    """Chuẩn hóa giúp được bao nhiêu khi tỉ số độ rộng giữa các cột là 1, 10 và 2,178."""
+    rong = d[COT_SO].max() - d[COT_SO].min()
+    nhom = [[c for c in COT_SO if rong[c] == 10],
+            [c for c in COT_SO if rong[c] in (1, 10)], COT_SO]
+    for cot in nhom:
+        X_tr, X_te, y_tr, y_te = train_test_split(d[cot], d[MUC_TIEU], test_size=0.2,
+                                                  random_state=42)
+        bo = StandardScaler().fit(X_tr)
+        tho = KNeighborsRegressor(n_neighbors=10).fit(X_tr, y_tr)
+        chuan = KNeighborsRegressor(n_neighbors=10).fit(bo.transform(X_tr), y_tr)
+        muc = (r2_score(y_te, chuan.predict(bo.transform(X_te)))
+               - r2_score(y_te, tho.predict(X_te)))
+        print("  %d cột | tỉ số %7.1f | R2 đổi %+.4f"
+              % (len(cot), rong[cot].max() / rong[cot].min(), muc))
+
+
 def main() -> None:
     d = pd.read_csv(VAO, parse_dates=["ngay_dang_ky"])
     print("Dữ liệu nhận từ Chương 3:", d.shape, "| số ô thiếu:", int(d.isna().sum().sum()))
@@ -62,6 +79,8 @@ def main() -> None:
     gop_vao_khoang_cach(d)
     print("\n-- Hệ quả trên một mô hình dựa trên khoảng cách --")
     knn_truoc_va_sau(d)
+    print("\n-- Mức lợi của chuẩn hóa theo tỉ số độ rộng --")
+    do_theo_ti_so(d)
 
 
 if __name__ == "__main__":

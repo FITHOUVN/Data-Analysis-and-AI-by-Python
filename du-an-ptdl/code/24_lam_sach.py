@@ -1,4 +1,4 @@
-"""Làm sạch toàn bộ bộ dữ liệu theo bảy bước và ghi ra data/processed/du-lieu-sach.csv."""
+"""Làm sạch toàn bộ tập dữ liệu theo bảy bước và ghi ra data/processed/du-lieu-sach.csv."""
 import sys
 from pathlib import Path
 
@@ -63,7 +63,7 @@ def lam_sach(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def kiem(d: pd.DataFrame) -> None:
-    """Bốn phép kiểm nghiệm thu và năm mục báo cáo số liệu,
+    """Bốn phép kiểm tra kết quả cuối cùng và năm mục báo cáo số liệu,
     chạy trước khi ghi file."""
     print("Kích thước          :", d.shape)
     print("Số ô thiếu          :", int(d.isna().sum().sum()))

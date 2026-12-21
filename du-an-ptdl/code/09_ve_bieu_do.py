@@ -25,7 +25,7 @@ def luu(ten: str) -> None:
 
 # Hình 2.3: histogram điểm cuối kỳ
 truc = df["diem_cuoi_ky"].plot.hist(bins=20, edgecolor="black")
-truc.set_title("Phân bố điểm cuối kỳ của 3.050 sinh viên")
+truc.set_title("Phân bố điểm cuối kỳ của 3,050 sinh viên")
 truc.set_xlabel("Điểm cuối kỳ")
 truc.set_ylabel("Số sinh viên")
 luu("ch02-hist-diem-cuoi-ky.png")
@@ -34,8 +34,8 @@ luu("ch02-hist-diem-cuoi-ky.png")
 cao, bien = np.histogram(df["diem_cuoi_ky"], bins=20)
 for i in (0, 12, 13, 18, 19):
     print(f"Cột [{bien[i]:4.1f}; {bien[i + 1]:4.1f}) cao {cao[i]:3d} sinh viên")
-print("Số ô mang đúng 10,0:", (df["diem_cuoi_ky"] == 10.0).sum(),
-      "| đúng 0,0:", (df["diem_cuoi_ky"] == 0.0).sum())
+print("Số ô mang đúng 10.0:", (df["diem_cuoi_ky"] == 10.0).sum(),
+      "| đúng 0.0:", (df["diem_cuoi_ky"] == 0.0).sum())
 
 # Hình 2.4: biểu đồ hộp theo hình thức học
 truc = df.boxplot(column="diem_cuoi_ky", by="hinh_thuc_hoc", grid=False)

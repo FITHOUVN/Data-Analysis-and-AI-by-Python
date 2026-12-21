@@ -17,8 +17,8 @@ import pandas as pd
 
 GOC_DU_AN = Path(__file__).resolve().parent.parent
 DIA_CHI = "http://127.0.0.1:8000"
-# Mốc là lần chậm nhất quan sát được: 197,5 ms cho lô 40 bản ghi ở lần gọi đầu sau một
-# quãng nghỉ (Bảng 10.6). Đây KHÔNG phải trần cho tổng thời gian một lời gọi: mức chờ của
+# Mốc là lần chậm nhất quan sát được: 197.5 ms cho lô 40 bản ghi ở lần gọi đầu sau một
+# quãng nghỉ (Bảng 10.6). Đây KHÔNG phải trần cho tổng thời gian một lời gọi: thời gian chờ của
 # httpx áp cho từng giai đoạn, xem mục 10.4.1.
 CHO_TOI_DA = 3.0        # giây
 SO_LAN_THU = 3

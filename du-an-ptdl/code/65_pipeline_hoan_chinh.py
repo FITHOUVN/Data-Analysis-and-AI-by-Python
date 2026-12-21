@@ -113,7 +113,7 @@ def thu_tu_trong_nhanh():
                     ("dien", SimpleImputer(strategy="median"))]).fit_transform(X)
     print("  ô thiếu trên 8 cột số: %d | đảo thứ tự: chạy được, không cảnh báo"
           % int(X.isna().sum().sum()))
-    print("  lệch giá trị lớn nhất %.4f | số cột lệch quá 0,01: %d trên 8"
+    print("  lệch giá trị lớn nhất %.4f | số cột lệch quá 0.01: %d trên 8"
           % (float(np.abs(dung - dao).max()),
              int((np.abs(dung - dao).max(axis=0) > 0.01).sum())))
     print("  độ lệch chuẩn sau biến đổi, thứ tự đúng: %s"

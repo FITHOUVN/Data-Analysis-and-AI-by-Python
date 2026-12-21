@@ -1,4 +1,4 @@
-"""Đọc thử bộ dữ liệu của sách và in kích thước bảng."""
+"""Đọc thử tập dữ liệu của sách và in kích thước bảng."""
 import sys
 from pathlib import Path
 

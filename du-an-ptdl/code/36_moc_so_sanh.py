@@ -33,8 +33,8 @@ def ba_do_do(ten: str, y_thuc, du_doan) -> dict:
 
 def nghiem_thu(X_tr, X_te, y_tr, y_te, tien) -> None:
     """Kiểm gói bàn giao trước khi huấn luyện bất kỳ mô hình nào."""
-    print("Tập huấn luyện", X_tr.shape, "| tập kiểm tra", X_te.shape)
-    print("Mục tiêu: trung bình tập huấn luyện %.4f | tập kiểm tra %.4f"
+    print("Tập huấn luyện", X_tr.shape, "| tập kiểm thử", X_te.shape)
+    print("Mục tiêu: trung bình tập huấn luyện %.4f | tập kiểm thử %.4f"
           % (y_tr.mean(), y_te.mean()))
     print("Số đặc trưng sau biến đổi:", tien.transform(X_te).shape[1])
     print("Số ô thiếu trong đặc trưng:", int(X_tr.isna().sum().sum()),

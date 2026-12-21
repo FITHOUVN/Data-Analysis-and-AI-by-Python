@@ -46,7 +46,7 @@ def hinh_dang_sau_bien_doi(d: pd.DataFrame) -> None:
 
 def main() -> None:
     d = pd.read_csv(VAO, parse_dates=["ngay_dang_ky"])
-    print("-- Tham số hai bộ chuẩn hóa học được trên 3.012 dòng --")
+    print("-- Tham số hai bộ chuẩn hóa học được trên 3,012 dòng --")
     tham_so_da_hoc(d)
     print("\n-- Cột nop_tre_tb_gio trước và sau mỗi phép chuẩn hóa --")
     hinh_dang_sau_bien_doi(d)

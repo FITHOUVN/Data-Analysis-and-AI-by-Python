@@ -57,26 +57,26 @@ def sau_cau_hinh(X, tien, skf):
                        ("mo_hinh", RandomForestClassifier(n_estimators=200,
                                                           random_state=42))])
     return {
-        "A. logistic, ngưỡng 0,5": (lg, list(X.columns)),
-        "B. logistic + ngưỡng chọn bằng XTC":
+        "A. logistic, ngưỡng 0.5": (lg, list(X.columns)),
+        "B. logistic + ngưỡng chọn bằng CV":
             (TunedThresholdClassifierCV(lg, scoring="f1", cv=skf, random_state=42),
              list(X.columns)),
         "C. logistic + SMOTE":
             (OngLayMau([("tien", clone(tien)), ("lay_mau", SMOTE(random_state=42)),
                         ("mo_hinh", LogisticRegression(max_iter=1000))]),
              list(X.columns)),
-        "D. rừng 200 cây, ngưỡng 0,5": (rung, list(X.columns)),
-        "E. rừng + ngưỡng chọn bằng XTC":
+        "D. rừng 200 cây, ngưỡng 0.5": (rung, list(X.columns)),
+        "E. rừng + ngưỡng chọn bằng CV":
             (TunedThresholdClassifierCV(rung, scoring="f1", cv=skf, random_state=42),
              list(X.columns)),
-        "F. rừng 10 cột + ngưỡng chọn bằng XTC":
+        "F. rừng 10 cột + ngưỡng chọn bằng CV":
             (TunedThresholdClassifierCV(rung10, scoring="f1", cv=skf, random_state=42),
              cot_10),
     }
 
 
 def bang_so_sanh(cach, X_tr, y_tr, skf):
-    """Mọi cấu hình đi qua ĐÚNG MỘT phép xác thực chéo, nên các dòng so được với nhau."""
+    """Mọi cấu hình đi qua ĐÚNG MỘT phép đánh giá chéo, nên các dòng so được với nhau."""
     diem = {}
     for ten, (p, cot) in cach.items():
         r = cross_validate(clone(p), X_tr[cot], y_tr, cv=skf,
@@ -148,20 +148,20 @@ def main() -> None:
     cach = sau_cau_hinh(X, tien, skf)
 
     print("-- 7.5.1 sáu cấu hình, cùng StratifiedKFold(5, shuffle=True, random_state=42)"
-          " trên 2.409 dòng --")
+          " trên 2,409 dòng --")
     diem = bang_so_sanh(cach, X_tr, y_tr, skf)
     print()
-    hieu_ghep_cap(diem, "B. logistic + ngưỡng chọn bằng XTC", "f1")
+    hieu_ghep_cap(diem, "B. logistic + ngưỡng chọn bằng CV", "f1")
     print()
-    hieu_ghep_cap(diem, "D. rừng 200 cây, ngưỡng 0,5", "roc_auc")
+    hieu_ghep_cap(diem, "D. rừng 200 cây, ngưỡng 0.5", "roc_auc")
 
     print("\n-- 7.5.1 đường cong học, F1 --")
-    duong_cong_hoc(cach["A. logistic, ngưỡng 0,5"][0], X_tr, y_tr, skf,
-                   "A. logistic, ngưỡng 0,5")
-    duong_cong_hoc(cach["B. logistic + ngưỡng chọn bằng XTC"][0], X_tr, y_tr, skf,
-                   "B. logistic + ngưỡng chọn bằng XTC")
+    duong_cong_hoc(cach["A. logistic, ngưỡng 0.5"][0], X_tr, y_tr, skf,
+                   "A. logistic, ngưỡng 0.5")
+    duong_cong_hoc(cach["B. logistic + ngưỡng chọn bằng CV"][0], X_tr, y_tr, skf,
+                   "B. logistic + ngưỡng chọn bằng CV")
 
-    print("\n-- 7.5.2 chốt cấu hình B và đo một lần trên 603 dòng kiểm tra --")
+    print("\n-- 7.5.2 chốt cấu hình B và đo một lần trên 603 dòng kiểm thử --")
     cuoi = chot_mo_hinh(X_tr, y_tr, X_te, y_te, tien, skf)
     joblib.dump(cuoi, THU_MUC_MO_HINH / "ch07-mo-hinh-chot.joblib")
     bang = pd.DataFrame([{"cau_hinh": ten,

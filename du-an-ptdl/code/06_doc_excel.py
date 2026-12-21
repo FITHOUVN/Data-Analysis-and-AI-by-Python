@@ -1,4 +1,4 @@
-"""Đọc bản Excel của bộ dữ liệu."""
+"""Đọc bản Excel của tập dữ liệu."""
 import sys
 from pathlib import Path
 

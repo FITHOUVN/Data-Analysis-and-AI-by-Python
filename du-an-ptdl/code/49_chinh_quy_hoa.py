@@ -54,7 +54,7 @@ def quet_C(tien, X_tr, X_te, y_tr, y_te) -> pd.DataFrame:
                      "tong_tri_tuyet_doi": round(float(np.abs(w).sum()), 3),
                      "he_so_lon_nhat": round(float(np.abs(w).max()), 4),
                      "acc_huan_luyen": round(accuracy_score(y_tr, mo.predict(X_tr)), 4),
-                     "acc_kiem_tra": round(accuracy_score(y_te, nh), 4),
+                     "acc_kiem_thu": round(accuracy_score(y_te, nh), 4),
                      "recall": round(recall_score(y_te, nh), 4),
                      "F1": round(f1_score(y_te, nh), 4),
                      "AUC": round(roc_auc_score(y_te, mo.predict_proba(X_te)[:, 1]), 4)})
@@ -96,7 +96,7 @@ def bo_chuan_hoa_z(tien, X_tr, X_te, y_tr, y_te) -> None:
           % (accuracy_score(y_te, tho.predict(X_te)),
              recall_score(y_te, tho.predict(X_te)),
              f1_score(y_te, tho.predict(X_te)), roc_auc_score(y_te, p_t)))
-    print("  số ca xác suất lệch quá 0,01: %d/%d"
+    print("  số ca xác suất lệch quá 0.01: %d/%d"
           % (int((np.abs(p_c - p_t) > 0.01).sum()), len(p_c)))
     hs = pd.Series(tho.named_steps["mo_hinh"].coef_[0],
                    index=tho.named_steps["tien"].get_feature_names_out())

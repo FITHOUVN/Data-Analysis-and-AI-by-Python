@@ -65,7 +65,7 @@ def gop_muc_hiem(d: pd.DataFrame) -> None:
 def muc_hiem_sau_khi_chia(d: pd.DataFrame) -> None:
     """Mức 'Khác' của gioi_tinh còn bao nhiêu dòng trong mỗi tập."""
     tr, te = train_test_split(d, test_size=0.2, random_state=42)
-    for ten, phan in (("toàn bộ", d), ("tập huấn luyện", tr), ("tập kiểm tra", te)):
+    for ten, phan in (("toàn bộ", d), ("tập huấn luyện", tr), ("tập kiểm thử", te)):
         print("%-15s %s" % (ten, {k: int(v) for k, v in phan["gioi_tinh"].value_counts().items()}))
 
 

@@ -55,13 +55,13 @@ def dat_dung_cho(X_tr, y_tr, X_te, y_te, tien, skf):
           % " · ".join("%.4f" % v for v in d))
     print("    trung bình %.4f | sd %.4f" % (d.mean(), d.std(ddof=1)))
     ong.fit(X_tr, y_tr)
-    bon_do_do("đặt đúng chỗ, đo trên tập kiểm tra", y_te, ong.predict(X_te),
+    bon_do_do("đặt đúng chỗ, đo trên tập kiểm thử", y_te, ong.predict(X_te),
               ong.predict_proba(X_te)[:, 1])
     return d.mean(), f1_score(y_te, ong.predict(X_te))
 
 
 def dat_sai_cho_truoc_xac_thuc_cheo(X_tr, y_tr, X_te, y_te, tien, skf, f1_dung):
-    """Bơm dữ liệu một lần cho cả tập huấn luyện rồi mới xác thực chéo: con số thành vô nghĩa."""
+    """Bơm dữ liệu một lần cho cả tập huấn luyện rồi mới đánh giá chéo: con số thành vô nghĩa."""
     bo = clone(tien).fit(X_tr)
     A2, a2 = SMOTE(random_state=42).fit_resample(bo.transform(X_tr), y_tr)
     print("  sau khi bơm: %d dòng, dương %d" % (len(a2), int(a2.sum())))
@@ -79,7 +79,7 @@ def dat_sai_cho_truoc_xac_thuc_cheo(X_tr, y_tr, X_te, y_te, tien, skf, f1_dung):
 
 
 def dat_sai_cho_truoc_khi_chia(X, y, X_te, y_te, tien, f1_dung):
-    """Bơm cả bảng trước khi chia tập: dòng sinh ra lọt vào tập kiểm tra."""
+    """Bơm cả bảng trước khi chia tập: dòng sinh ra lọt vào tập kiểm thử."""
     bo = clone(tien).fit(X)
     Ab, yb = SMOTE(random_state=42).fit_resample(bo.transform(X), y)
     print("  cả bảng sau khi bơm: %d dòng, dương %d" % (len(yb), int(yb.sum())))
@@ -88,7 +88,7 @@ def dat_sai_cho_truoc_khi_chia(X, y, X_te, y_te, tien, f1_dung):
     mo = LogisticRegression(max_iter=1000).fit(np.asarray(Ab)[i_tr], yb[i_tr])
     nh = mo.predict(np.asarray(Ab)[i_te])
     ps = mo.predict_proba(np.asarray(Ab)[i_te])[:, 1]
-    bon_do_do("đo trên 'tập kiểm tra' của dữ liệu đã bơm", yb[i_te], nh, ps)
+    bon_do_do("đo trên 'tập kiểm thử' của dữ liệu đã bơm", yb[i_te], nh, ps)
     print("  trong đó %d/%d dòng là dòng SINH RA, không phải sinh viên thật"
           % (int((i_te >= len(y)).sum()), len(i_te)))
     print("  LẠM PHÁT của con số báo cáo: %+.4f" % (f1_score(yb[i_te], nh) - f1_dung))
@@ -115,7 +115,7 @@ def bay_mot_nong(A2, bo, so_dong_goc):
 
 
 def bay_cach(X_tr, y_tr, tien, skf, cot_phan_loai):
-    """Bảy cách xử lý mất cân bằng, cùng một phép xác thực chéo, cùng một độ đo."""
+    """Bảy cách xử lý mất cân bằng, cùng một phép đánh giá chéo, cùng một độ đo."""
     cach = {
         "không làm gì": OngLayMau([("tien", clone(tien)),
                                    ("mo_hinh", LogisticRegression(max_iter=1000))]),
@@ -159,7 +159,7 @@ def main() -> None:
     print("-- (1) ĐÚNG: SMOTE là một bước của imblearn Pipeline --")
     f1_cv, f1_kt = dat_dung_cho(X_tr, y_tr, X_te, y_te, tien, skf)
 
-    print("\n-- (2) SAI: bơm dữ liệu trước khi xác thực chéo --")
+    print("\n-- (2) SAI: bơm dữ liệu trước khi đánh giá chéo --")
     A2, bo = dat_sai_cho_truoc_xac_thuc_cheo(X_tr, y_tr, X_te, y_te, tien, skf, f1_cv)
 
     print("\n-- (3) SAI NẶNG: bơm dữ liệu trước khi chia tập --")

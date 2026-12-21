@@ -143,7 +143,7 @@ def vong_doi_file_log(lo):
 
 
 def bang_ma_tra_ve(lo):
-    """Sáu tình huống, sáu mã trả về. Hệ thống tự động chỉ đọc được con số này."""
+    """Chín tình huống, sáu mã trả về. Hệ thống tự động chỉ đọc được con số này."""
     ca = [("lô đúng hợp đồng", ["--vao", str(lo), "--ra", str(GOC_DU_AN / "output"
                                                              / "ch09-tam.csv")]),
           ("thiếu tham số --vao", []),
@@ -309,9 +309,9 @@ def main() -> None:
     bang_ma_tra_ve(lo)
     print("\n-- 9.4.2 truyền tham số so với f-string trong lệnh log --")
     tham_so_so_voi_fstring()
-    print("\n-- 9.4.2 chi phí nằm ở đối số nào --")
-    print("\n-- 9.4.2 bốn thứ được nội suy, bốn tỉ số (bảng tham chiếu của Bài 9.9c) --")
+    print("\n-- 9.4.2 bốn thứ được nội suy, bốn tỉ số (bảng tham chiếu của Bài 9.3b) --")
     bon_thu_duoc_noi_suy()
+    print("\n-- 9.4.2 chi phí nằm ở đối số nào --")
     chi_phi_theo_dang_doi_so()
     print("\n-- 9.4.2 vòng đời file log --")
     vong_doi_file_log(lo)

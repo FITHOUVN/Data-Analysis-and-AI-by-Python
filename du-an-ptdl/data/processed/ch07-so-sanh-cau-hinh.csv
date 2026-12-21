@@ -1,0 +1,7 @@
+cau_hinh,F1_xac_thuc_cheo,sd,recall,precision,AUC
+"A. logistic, ngưỡng 0,5",0.6837,0.0137,0.6273,0.7524,0.9392
+B. logistic + ngưỡng chọn bằng XTC,0.7115,0.0297,0.787,0.65,0.9392
+C. logistic + SMOTE,0.7089,0.0257,0.8587,0.6046,0.9384
+"D. rừng 200 cây, ngưỡng 0,5",0.6697,0.0371,0.567,0.8227,0.9437
+E. rừng + ngưỡng chọn bằng XTC,0.7108,0.0216,0.7265,0.7065,0.9437
+F. rừng 10 cột + ngưỡng chọn bằng XTC,0.722,0.0316,0.7313,0.7196,0.9435

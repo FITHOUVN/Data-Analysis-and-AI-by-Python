@@ -43,7 +43,7 @@ def bo_tien_theo_cot(bang_goc, cot):
 
 
 def khop_va_do(bang, X, y, cot, skf, hat=42):
-    """Khớp hồi quy logistic kèm ngưỡng chọn bằng xác thực chéo, rồi đo một lần."""
+    """Khớp hồi quy logistic kèm ngưỡng chọn bằng đánh giá chéo, rồi đo một lần."""
     X_tr, X_te, y_tr, y_te = train_test_split(X[cot], y, test_size=0.2,
                                               random_state=hat, stratify=y)
     ong = Pipeline([("tien", bo_tien_theo_cot(bang, cot)),
@@ -95,7 +95,7 @@ def main():
     print("  ba con số của phép so: F1 %+.4f | recall %+.4f | AUC %+.4f"
           % (moi["f1"] - cu["f1"], moi["rec"] - cu["rec"],
              moi["auc"] - cu["auc"]))
-    print("  theo đơn vị nghiệp vụ: bỏ sót %d thay vì %d sinh viên trên 603 dòng kiểm tra,"
+    print("  theo đơn vị nghiệp vụ: bỏ sót %d thay vì %d sinh viên trên 603 dòng kiểm thử,"
           " tổn thất %.2f giờ thay vì %.2f giờ"
           % (moi["bo_sot"], cu["bo_sot"], moi["ton_that"], cu["ton_that"]))
 

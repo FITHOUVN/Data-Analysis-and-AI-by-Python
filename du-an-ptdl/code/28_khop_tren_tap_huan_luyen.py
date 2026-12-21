@@ -16,7 +16,7 @@ COT_SO = ["so_lan_dang_nhap", "tong_thoi_luong_phut", "ty_le_hoan_thanh_video",
 
 
 def lech_trung_binh(d: pd.DataFrame, X_tr: pd.DataFrame) -> None:
-    """So trung bình của bộ chuẩn hóa khi khớp trên toàn bộ dữ liệu và khi khớp trên tập huấn luyện."""
+    """So trung bình của bộ chuẩn hóa khi khớp trên toàn tập dữ liệu và khi khớp trên tập huấn luyện."""
     toan_bo = StandardScaler().fit(d[COT_SO])
     chi_train = StandardScaler().fit(X_tr)
     bang = pd.DataFrame({"mean_ toàn bộ": toan_bo.mean_,
@@ -37,14 +37,14 @@ def lech_gia_tri_bien(d: pd.DataFrame, X_tr: pd.DataFrame, X_te: pd.DataFrame) -
     bo = MinMaxScaler().set_output(transform="pandas").fit(X_tr)
     z_te = bo.transform(X_te)
     ngoai = ((z_te < 0) | (z_te > 1)).sum()
-    print("Ô của tập kiểm tra nằm ngoài [0, 1]:", {c: int(v) for c, v in ngoai.items() if v})
+    print("Ô của tập kiểm thử nằm ngoài [0, 1]:", {c: int(v) for c, v in ngoai.items() if v})
     print("Miền thực tế sau biến đổi: từ %.4f tới %.4f" % (z_te.min().min(), z_te.max().max()))
 
 
 def main() -> None:
     d = pd.read_csv(VAO, parse_dates=["ngay_dang_ky"])
     X_tr, X_te = train_test_split(d[COT_SO], test_size=0.2, random_state=42)
-    print("Tập huấn luyện", X_tr.shape, "| tập kiểm tra", X_te.shape)
+    print("Tập huấn luyện", X_tr.shape, "| tập kiểm thử", X_te.shape)
     print("\n-- Trung bình: khớp sai chỗ thì lệch bao nhiêu --")
     lech_trung_binh(d, X_tr)
     print("\n-- Giá trị biên: tham số do một dòng quyết định --")

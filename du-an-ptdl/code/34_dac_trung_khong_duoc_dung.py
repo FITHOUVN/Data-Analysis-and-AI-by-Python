@@ -29,7 +29,7 @@ def ma_sinh_vien_lam_dac_trung(d: pd.DataFrame) -> None:
     X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.2, random_state=42)
     la = set(X_te["ma_sv"]) - set(X_tr["ma_sv"])
     print("Số mã sinh viên khác nhau:", int(d["ma_sv"].nunique()), "trên", len(d), "dòng")
-    print("Mã tập kiểm tra chưa từng thấy trong tập huấn luyện:",
+    print("Mã tập kiểm thử chưa từng thấy trong tập huấn luyện:",
           len(la), "trên", int(X_te["ma_sv"].nunique()))
     for ten, tien in (
             ("có thêm ma_sv", ColumnTransformer(
@@ -39,7 +39,7 @@ def ma_sinh_vien_lam_dac_trung(d: pd.DataFrame) -> None:
         mo = Pipeline([("tien", tien), ("hoi_quy", LinearRegression())]).fit(X_tr, y_tr)
         print("%-15s %4d đặc trưng"
               % (ten, mo.named_steps["tien"].transform(X_tr).shape[1]))
-        print("  R2 huấn luyện %.4f | R2 kiểm tra %.4f"
+        print("  R2 huấn luyện %.4f | R2 kiểm thử %.4f"
               % (r2_score(y_tr, mo.predict(X_tr)), r2_score(y_te, mo.predict(X_te))))
 
 

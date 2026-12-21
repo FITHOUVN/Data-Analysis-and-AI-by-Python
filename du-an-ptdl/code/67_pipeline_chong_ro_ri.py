@@ -51,7 +51,7 @@ def bo_tien():
 
 
 def lam_phat(X, y, skf):
-    """Hai cách chạy cùng một phép xác thực chéo: bước tiền xử lý trong và ngoài."""
+    """Hai cách chạy cùng một phép đánh giá chéo: bước tiền xử lý trong và ngoài."""
     ong = Pipeline([("tien", bo_tien()),
                     ("mo_hinh", LogisticRegression(max_iter=1000))])
     trong = cross_val_score(ong, X, y, cv=skf, scoring="f1")
@@ -112,7 +112,7 @@ def main() -> None:
     X, y = bang_co_o_thieu()
     skf = StratifiedKFold(5, shuffle=True, random_state=42)
 
-    print("\n-- 8.3.4 lạm phát khi bước tiền xử lý nằm ngoài xác thực chéo --")
+    print("\n-- 8.3.4 lạm phát khi bước tiền xử lý nằm ngoài đánh giá chéo --")
     lam_phat(X, y, skf)
 
     print("\n-- 8.3.4 khớp lại bộ tiền xử lý trên lô dữ liệu mới --")

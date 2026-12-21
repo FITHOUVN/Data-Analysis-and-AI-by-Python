@@ -57,13 +57,13 @@ def bang_dac_trung(tien, X_tr, X_te):
 def do_bien_thien(A_tr, ten):
     """Cột nào gần như không biến thiên: phương sai và tỉ lệ ô bằng 1."""
     pv = A_tr.var(ddof=0).sort_values()
-    print("-- năm đặc trưng ít biến thiên nhất trên 2.409 dòng huấn luyện --")
+    print("-- năm đặc trưng ít biến thiên nhất trên 2,409 dòng huấn luyện --")
     for t, giatri in pv.head(5).items():
         print("  %-28s phương sai %.5f | tỉ lệ 1 %.4f"
               % (t[4:], giatri, A_tr[t].mean()))
     hiem = [t for t in ten if t.startswith("pl__") and A_tr[t].mean() < 0.02]
     for t in hiem:
-        print("  mức hiếm: %s có %d dòng trên 2.409" % (t, int(A_tr[t].sum())))
+        print("  mức hiếm: %s có %d dòng trên 2,409" % (t, int(A_tr[t].sum())))
     return hiem
 
 
@@ -122,7 +122,7 @@ def ba_cach_xep_hang(A_tr, y_tr, ten):
 
 
 def quet_k(A_tr, A_te, y_tr, y_te, F):
-    """SelectKBest theo f_classif: F1 trên tập kiểm tra không đơn điệu theo k."""
+    """SelectKBest theo f_classif: F1 trên tập kiểm thử không đơn điệu theo k."""
     print("-- giữ k đặc trưng đứng đầu theo f_classif --")
     for k in (5, 10, 15, 20, 25, 30):
         _, nh, ps = khop_tren_tap_cot(A_tr, A_te, y_tr, list(F.head(k).index))
@@ -280,7 +280,7 @@ def main() -> None:
     print("    xếp hạng %d -> %d"
           % (list(g1.sort_values(ascending=False).index).index("so__diem_tb_bai_tap") + 1,
              list(g2.sort_values(ascending=False).index).index("so__diem_tb_bai_tap") + 1))
-    print("  rừng F1 trên tập kiểm tra: %.4f -> %.4f"
+    print("  rừng F1 trên tập kiểm thử: %.4f -> %.4f"
           % (f1_score(y_te, rung1.predict(A_te)), f1_score(y_te, rung2.predict(B_te))))
     hieu_qua_nhieu_lan_chia(X_doi, list(X.columns), X_doi, list(X_doi.columns), y,
                             lambda: RandomForestClassifier(n_estimators=200,

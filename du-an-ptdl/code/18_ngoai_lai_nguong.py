@@ -31,7 +31,7 @@ def hai_nguong(s: pd.Series) -> dict:
 dong = [{"cot": c, **hai_nguong(df[c])} for c in COT_SO]
 print(pd.DataFrame(dong).to_string(index=False))
 
-# Phần vượt ngưỡng còn lại sau khi trừ các dòng đã ghi riêng là giá trị canh và lỗi ghi nhận
+# Phần vượt ngưỡng còn lại sau khi trừ các dòng đã ghi riêng là giá trị đánh dấu và lỗi ghi nhận
 da_ghi_rieng = ((df["tong_thoi_luong_phut"] == 99999)
                 | (df["so_lan_dang_nhap"] < 0)
                 | (df["nop_tre_tb_gio"] > 100))
@@ -49,19 +49,19 @@ print("\nVượt ngưỡng IQR sau khi trừ", int(da_ghi_rieng.sum()),
 print(" ", tong_o, "ô trên", int(mat_na_dong.sum()), "dòng,",
       so_cot, "cột")
 
-# Hiệu ứng che: chính 14 ô giá trị canh đã kéo ngưỡng 3 độ lệch chuẩn ra xa
+# Hiệu ứng che: chính 14 ô giá trị đánh dấu đã kéo ngưỡng 3 độ lệch chuẩn ra xa
 s = df["tong_thoi_luong_phut"]
 sach = s[s != 99999]
-print("\ntong_thoi_luong_phut, trước khi bỏ 14 ô giá trị canh:")
+print("\ntong_thoi_luong_phut, trước khi bỏ 14 ô giá trị đánh dấu:")
 print("  trung bình %.2f, độ lệch chuẩn %.2f"
       % (s.mean(), s.std()))
 print("  ngưỡng trên 3sd %.2f" % (s.mean() + 3 * s.std()))
-print("tong_thoi_luong_phut, sau khi bỏ 14 ô giá trị canh:")
+print("tong_thoi_luong_phut, sau khi bỏ 14 ô giá trị đánh dấu:")
 print("  trung bình %.2f, độ lệch chuẩn %.2f"
       % (sach.mean(), sach.std()))
 print("  ngưỡng trên 3sd %.2f, vượt %d dòng"
       % (sach.mean() + 3 * sach.std(),
          (sach > sach.mean() + 3 * sach.std()).sum()))
 q1, q3 = sach.quantile(0.25), sach.quantile(0.75)
-print("  ngưỡng trên 1,5 IQR %.2f, vượt %d dòng"
+print("  ngưỡng trên 1.5 IQR %.2f, vượt %d dòng"
       % (q3 + 1.5 * (q3 - q1), (sach > q3 + 1.5 * (q3 - q1)).sum()))

@@ -1,7 +1,7 @@
 """Sinh các file lô dữ liệu mới dùng cho Chương 9 (mục 9.1.1).
 
 Lô mới không có nhãn thật: nó là bảng mà phòng đào tạo gửi tới sau khi một đợt đăng
-ký đóng. Ở đây lô được dựng lại từ 40 dòng đầu của tập kiểm tra Chương 7 để mọi con
+ký đóng. Ở đây lô được dựng lại từ 40 dòng đầu của tập kiểm thử Chương 7 để mọi con
 số của Chương 9 tái lập được, kèm cột ma_sv mà mô hình không dùng.
 
 Bốn lỗi của file ch09-lo-loi.csv được đặt vào những dòng CHỌN TRƯỚC theo xác suất,
@@ -27,7 +27,7 @@ SO_DONG = 40
 
 
 def lo_sach(so_dong=SO_DONG):
-    """40 dòng đầu của tập kiểm tra, thêm lại cột ma_sv để người nhận biết là ai."""
+    """40 dòng đầu của tập kiểm thử, thêm lại cột ma_sv để người nhận biết là ai."""
     bang = pd.read_parquet(VAO / "ch04-bang-day-du.parquet")
     X = bang.drop(columns=BO_KHOI_DAC_TRUNG)
     y = (bang["ket_qua"] == "Không đạt").astype(int)
@@ -44,7 +44,7 @@ def chon_dong_dat_loi(lo):
     ho_so = json.loads((THU_MUC_MO_HINH / "ch08-ho-so-trien-khai.json")
                        .read_text(encoding="utf-8"))
     p = mo_hinh.predict_proba(lo[ho_so["cot_vao_theo_thu_tu"]])[:, 1]
-    xep = list(np.argsort(-p))
+    xep = list(np.argsort(-p, kind="stable"))
     vuot = [int(i) for i in xep if p[i] >= ho_so["nguong_quyet_dinh"]]
     duoi = [int(i) for i in xep if p[i] < ho_so["nguong_quyet_dinh"]]
     print("  %d/%d dòng vượt ngưỡng %.4f" % (len(vuot), len(p), ho_so["nguong_quyet_dinh"]))

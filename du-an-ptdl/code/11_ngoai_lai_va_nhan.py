@@ -1,4 +1,4 @@
-"""Khoanh ngoại lai bằng quy tắc 1,5 IQR, rồi kiểm nhãn, kiểu dữ liệu và dòng trùng."""
+"""Khoanh ngoại lai bằng quy tắc 1.5 IQR, rồi kiểm nhãn, kiểu dữ liệu và dòng trùng."""
 import sys
 from pathlib import Path
 
@@ -14,7 +14,7 @@ COT_SO = ["so_lan_dang_nhap", "tong_thoi_luong_phut", "ty_le_hoan_thanh_video",
 COT_PHAN_LOAI = ["nganh", "gioi_tinh", "nhom_tuoi", "vua_lam_vua_hoc",
                  "hinh_thuc_hoc", "thiet_bi_chinh", "ket_qua"]
 
-print("Ngưỡng 1,5 IQR và số dòng vượt ngưỡng:")
+print("Ngưỡng 1.5 IQR và số dòng vượt ngưỡng:")
 for cot in COT_SO:
     q1, q3 = df[cot].quantile(0.25), df[cot].quantile(0.75)
     iqr = q3 - q1

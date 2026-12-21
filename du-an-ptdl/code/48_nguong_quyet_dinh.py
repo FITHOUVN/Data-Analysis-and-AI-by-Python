@@ -83,9 +83,9 @@ def main() -> None:
           "| hai lớp:", mo.classes_.tolist())
     print("Xác suất lớp dương: nhỏ nhất %.6f | lớn nhất %.6f | trung bình %.4f"
           % (xac_suat.min(), xac_suat.max(), xac_suat.mean()))
-    print("Số ca xác suất nằm trong [0,40; 0,60]:",
+    print("Số ca xác suất nằm trong [0.40; 0.60]:",
           int(((xac_suat >= 0.4) & (xac_suat <= 0.6)).sum()))
-    print("hồi quy logistic: predict trùng khít (predict_proba >= 0,5):",
+    print("hồi quy logistic: predict trùng khít (predict_proba >= 0.5):",
           bool((mo.predict(X_te) == (xac_suat >= 0.5).astype(int)).all()))
     print("Năm xác suất đầu:", np.round(xac_suat[:5], 4).tolist())
     print("Năm nhãn thực đầu:", y_te.to_numpy()[:5].tolist())

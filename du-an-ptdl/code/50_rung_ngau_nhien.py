@@ -51,7 +51,7 @@ def mot_luot(tien, X_tr, X_te, y_tr, y_te, ten, goc) -> dict:
     nh = mo.predict(X_te)
     return {"mo_hinh": ten,
             "acc_huan_luyen": round(accuracy_score(y_tr, mo.predict(X_tr)), 4),
-            "acc_kiem_tra": round(accuracy_score(y_te, nh), 4),
+            "acc_kiem_thu": round(accuracy_score(y_te, nh), 4),
             "precision": round(precision_score(y_te, nh), 4),
             "recall": round(recall_score(y_te, nh), 4),
             "F1": round(f1_score(y_te, nh), 4),

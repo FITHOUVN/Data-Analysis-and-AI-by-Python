@@ -41,7 +41,7 @@ def nap_goi():
 
 
 def khop_tat_ca(tien, X_tr, X_te, y_tr, y_te):
-    """Khớp ba mô hình trên cùng tập huấn luyện, đo trên cùng tập kiểm tra."""
+    """Khớp ba mô hình trên cùng tập huấn luyện, đo trên cùng tập kiểm thử."""
     dong, nhan, xac_suat = [], {}, {}
     for ten, goc in MO_HINH.items():
         mo = Pipeline([("tien", clone(tien)), ("mo_hinh", clone(goc))]).fit(X_tr, y_tr)
@@ -130,7 +130,7 @@ def chinh_nguong_cho_rung(xac_suat, nhan, y_te) -> None:
 
 
 def diem_tren_duong_roc(xac_suat, y_te) -> None:
-    """Hai điểm đáng đọc của mỗi đường ROC: đỉnh Youden và mức FPR 0,10."""
+    """Hai điểm đáng đọc của mỗi đường ROC: đỉnh Youden và mức FPR 0.10."""
     for ten in ("hồi quy logistic", "rừng ngẫu nhiên"):
         fpr, tpr, nguong = roc_curve(y_te, xac_suat[ten])
         i = int(np.argmax(tpr - fpr))
@@ -138,7 +138,7 @@ def diem_tren_duong_roc(xac_suat, y_te) -> None:
         print("%-16s AUC %.4f" % (ten, roc_auc_score(y_te, xac_suat[ten])))
         print("  điểm xa đường chéo nhất: ngưỡng %.4f, TPR %.4f, FPR %.4f"
               % (nguong[i], tpr[i], fpr[i]))
-        print("  tại FPR <= 0,10: TPR %.4f" % tpr[j])
+        print("  tại FPR <= 0.10: TPR %.4f" % tpr[j])
 
 
 def main() -> None:

@@ -44,7 +44,7 @@ def dung_tuyen_tinh(tien, X_tr, X_te, y_tr, y_te) -> None:
     print("Số giá trị rơi ngoài [0, 1]: %d/%d (dưới 0: %d | trên 1: %d)"
           % (int(ngoai.sum()), len(d), int((d < 0).sum()), int((d > 1).sum())))
     nhan = (d >= 0.5).astype(int)
-    print("Cắt ở 0,5: accuracy %.4f | precision %.4f"
+    print("Cắt ở 0.5: accuracy %.4f | precision %.4f"
           % (accuracy_score(y_te, nhan), precision_score(y_te, nhan)))
     print("           recall %.4f | F1 %.4f"
           % (recall_score(y_te, nhan), f1_score(y_te, nhan)))
@@ -62,7 +62,7 @@ def khop_logistic(tien, X_tr, y_tr) -> Pipeline:
 def do_theo_cap(mo, X_tr, X_te, y_tr, y_te) -> pd.DataFrame:
     """Năm độ đo trên cả hai tập, để đọc theo cặp như Chương 5 đã chốt."""
     dong = []
-    for nhan, X, y in (("huấn luyện", X_tr, y_tr), ("kiểm tra", X_te, y_te)):
+    for nhan, X, y in (("huấn luyện", X_tr, y_tr), ("kiểm thử", X_te, y_te)):
         nh = mo.predict(X)
         dong.append({"tập": nhan,
                      "accuracy": round(accuracy_score(y, nh), 4),
@@ -105,7 +105,7 @@ def main() -> None:
     print("\n-- Hồi quy logistic, năm độ đo trên cả hai tập --")
     print(do_theo_cap(mo, X_tr, X_te, y_tr, y_te).to_string(index=False))
     print("Số vòng lặp tới khi hội tụ:", mo.named_steps["mo_hinh"].n_iter_[0])
-    print("Ma trận nhầm lẫn trên tập kiểm tra:",
+    print("Ma trận nhầm lẫn trên tập kiểm thử:",
           confusion_matrix(y_te, mo.predict(X_te)).tolist())
     print("\n-- Hệ số chặn và mười hệ số lớn nhất --")
     print("Hệ số chặn: %.4f | số hệ số: %d"

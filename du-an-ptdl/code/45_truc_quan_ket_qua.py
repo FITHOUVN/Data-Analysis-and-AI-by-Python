@@ -44,7 +44,7 @@ def ve_thuc_va_du_doan(y_te, du_goc) -> None:
     truc.plot([0, 10], [0, 10], color="black", linestyle="--", linewidth=1.2)
     truc.set_xlabel("Điểm cuối kỳ dự đoán")
     truc.set_ylabel("Điểm cuối kỳ thực tế")
-    truc.set_title("Giá trị thực so với giá trị dự đoán, 603 dòng kiểm tra")
+    truc.set_title("Giá trị thực so với giá trị dự đoán, 603 dòng kiểm thử")
     truc.set_xlim(-2, 12)
     truc.set_ylim(-2, 12)
     truc.grid(True, linewidth=0.3)
@@ -93,20 +93,21 @@ def hai_truc_chan_doan(y_te, du_goc) -> None:
              np.corrcoef(phan_du, y_te.to_numpy())[0, 1],
              np.sqrt(1 - r2_score(y_te, du_goc))))
     cao = (y_te == 10.0).to_numpy()
-    print("Số dòng có điểm thực đúng 10,0: %d | mô hình đoán từ %.2f tới %.2f, trung bình %.2f"
+    print("Số dòng có điểm thực đúng 10.0: %d | mô hình đoán từ %.2f tới %.2f, trung bình %.2f"
           % (int(cao.sum()), du_goc[cao].min(), du_goc[cao].max(), du_goc[cao].mean()))
 
 
 def ve_cot_r2(bang_ss: pd.DataFrame) -> None:
-    """Biểu đồ cột R² sáu mô hình: trục bắt đầu từ 0 và ghi số lên đầu cột."""
+    """Biểu đồ cột R² sáu mô hình: trục chứa mốc 0, giữ cột âm của mốc và ghi số cạnh cột."""
     fig, truc = plt.subplots(figsize=(8, 4.5))
-    cot = truc.bar(bang_ss["mo_hinh"], bang_ss["R2"].clip(lower=0), color="white",
+    cot = truc.bar(bang_ss["mo_hinh"], bang_ss["R2"], color="white",
                    edgecolor="black", linewidth=1.0, hatch="//")
-    truc.bar_label(cot, labels=["%.3f" % v for v in bang_ss["R2"]], padding=2)
+    truc.bar_label(cot, labels=["%.4f" % v for v in bang_ss["R2"]], padding=2)
     truc.axhline(0, color="black", linewidth=1.0)
-    truc.set_ylim(0, 1.0)
-    truc.set_ylabel("$R^2$ trên tập kiểm tra")
-    truc.set_title("Hệ số xác định của sáu mô hình, cùng 603 dòng kiểm tra")
+    # trục chứa mốc 0, không cắt ngắn
+    truc.set_ylim(-0.05, 1.0)
+    truc.set_ylabel("$R^2$ trên tập kiểm thử")
+    truc.set_title("Hệ số xác định của sáu mô hình, cùng 603 dòng kiểm thử")
     truc.tick_params(axis="x", labelrotation=20)
     fig.tight_layout()
     fig.savefig(KET_QUA / "ch05-cot-r2.png", dpi=150)

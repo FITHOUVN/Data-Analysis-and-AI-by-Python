@@ -27,7 +27,7 @@ def sai_thu_tu(d: pd.DataFrame, bo_mau) -> pd.DataFrame:
     X, y = d[COT_SO], d[MUC_TIEU]
     dong = []
     for ten, mo in MO_HINH.items():
-        X_tat_ca = clone(bo_mau).fit_transform(X)       # SAI: khớp trên toàn bộ dữ liệu
+        X_tat_ca = clone(bo_mau).fit_transform(X)       # SAI: khớp trên toàn tập dữ liệu
         a_tr, a_te, y_tr, y_te = train_test_split(X_tat_ca, y, test_size=0.2, random_state=42)
         sai = r2_score(y_te, clone(mo).fit(a_tr, y_tr).predict(a_te))
         X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.2, random_state=42)
@@ -39,7 +39,7 @@ def sai_thu_tu(d: pd.DataFrame, bo_mau) -> pd.DataFrame:
 
 
 def tham_so_bi_nhiem(d: pd.DataFrame) -> None:
-    """Tham số nào của bộ chuẩn hóa bị dữ liệu kiểm tra làm nhiễu, và nhiễu bao nhiêu."""
+    """Tham số nào của bộ chuẩn hóa bị dữ liệu kiểm thử làm nhiễu, và nhiễu bao nhiêu."""
     X_tr, X_te = train_test_split(d[COT_SO], test_size=0.2, random_state=42)
     mm_all, mm_tr = MinMaxScaler().fit(d[COT_SO]), MinMaxScaler().fit(X_tr)
     st_all, st_tr = StandardScaler().fit(d[COT_SO]), StandardScaler().fit(X_tr)
@@ -58,7 +58,7 @@ def dong_trung_vuot_bien(d: pd.DataFrame) -> None:
     trung = d.loc[d.duplicated(subset=["ma_sv"], keep=False), "ma_sv"].unique()
     bi_tach = [m for m in trung if (tr["ma_sv"] == m).any() and (te["ma_sv"] == m).any()]
     print("Số mã còn trùng:", len(trung), "| số mã bị chia sang hai tập:", len(bi_tach))
-    print("Số dòng kiểm tra có bản sinh đôi trong tập huấn luyện:",
+    print("Số dòng kiểm thử có bản sinh đôi trong tập huấn luyện:",
           int(te["ma_sv"].isin(bi_tach).sum()), "trên", len(te))
 
 
@@ -68,7 +68,7 @@ def main() -> None:
     print(sai_thu_tu(d, StandardScaler()).to_string(index=False))
     print("\n-- Chuẩn hóa về khoảng [0, 1], hai thứ tự chạy --")
     print(sai_thu_tu(d, MinMaxScaler()).to_string(index=False))
-    print("\n-- Tham số bị dữ liệu kiểm tra làm nhiễu --")
+    print("\n-- Tham số bị dữ liệu kiểm thử làm nhiễu --")
     tham_so_bi_nhiem(d)
     print("\n-- Một đường rò rỉ khác: dòng trùng vượt biên hai tập --")
     dong_trung_vuot_bien(d)

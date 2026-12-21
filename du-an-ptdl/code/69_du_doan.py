@@ -32,7 +32,7 @@ TOI_DA_LOI_IN = 5
 COT_DEM = {"so_lan_dang_nhap", "tong_thoi_luong_phut", "so_bai_tap_nop",
            "so_lan_dien_dan"}
 # Miền nghiệp vụ, không phải miền quan sát được trên tập huấn luyện: 104 lần đăng nhập
-# là hợp lệ dù tập huấn luyện chỉ thấy tới 100, còn tỉ lệ hoàn thành 3,5 thì không hợp lệ
+# là hợp lệ dù tập huấn luyện chỉ thấy tới 100, còn tỉ lệ hoàn thành 3.5 thì không hợp lệ
 # dù nằm ngoài mọi khoảng đã thấy. Hồ sơ mô hình của Chương 8 chưa mang các cận này.
 MIEN_NGHIEP_VU = {"so_lan_dang_nhap": (0, None),
                   "tong_thoi_luong_phut": (0, None),
@@ -154,7 +154,7 @@ def ghi_loi(muc, danh_sach: list) -> None:
 
 
 def muc_uu_tien(p: float, nguong: float) -> str:
-    """Ba mức theo hai điểm cắt: ngưỡng đã chọn ở Chương 7 và điểm cắt mặc định 0,5."""
+    """Ba mức theo hai điểm cắt: ngưỡng đã chọn ở Chương 7 và điểm cắt mặc định 0.5."""
     if p < nguong:
         return "Chưa cần"
     if p < NGUONG_MOI_MO_HINH_DONG_Y:

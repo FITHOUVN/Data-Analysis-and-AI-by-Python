@@ -1,4 +1,4 @@
-"""Xác thực chéo k phần: dao động của một lần chia, cách chia, và cách đọc kết quả (mục 7.3)."""
+"""Đánh giá chéo k phần: dao động của một lần chia, cách chia, và cách đọc kết quả (mục 7.3)."""
 import sys
 from pathlib import Path
 
@@ -24,7 +24,7 @@ MO_HINH = {"hồi quy tuyến tính": LinearRegression(),
 
 
 def nap_goi():
-    """Gộp lại toàn bộ 3.012 dòng: xác thực chéo tự chia tập, không cần chia trước."""
+    """Gộp lại toàn bộ 3,012 dòng: đánh giá chéo tự chia tập, không cần chia trước."""
     X_tr = pd.read_parquet(VAO / "ch04-X-train.parquet")
     X_te = pd.read_parquet(VAO / "ch04-X-test.parquet")
     y_tr = pd.read_parquet(VAO / "ch04-y-train.parquet").squeeze("columns")
@@ -99,7 +99,7 @@ def main() -> None:
     print("gộp lại %d dòng, %d cột đặc trưng\n" % (X.shape[0], X.shape[1]))
     dao_dong_mot_lan_chia(X, y, tien)
 
-    print("\n-- xác thực chéo 5 phần, KFold(n_splits=5, shuffle=True, random_state=42) --")
+    print("\n-- đánh giá chéo 5 phần, KFold(n_splits=5, shuffle=True, random_state=42) --")
     diem = xac_thuc_cheo(X, y, tien, KFold(n_splits=5, shuffle=True, random_state=42),
                          "rừng trừ tuyến tính")
     print("\n-- hai khoảng một độ lệch chuẩn --")

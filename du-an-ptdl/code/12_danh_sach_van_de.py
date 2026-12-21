@@ -1,4 +1,4 @@
-"""Quét bộ dữ liệu thô theo năm bước và ghi báo cáo cho chương sau đối chiếu."""
+"""Quét tập dữ liệu thô theo năm bước và ghi báo cáo cho chương sau đối chiếu."""
 import sys
 from pathlib import Path
 
@@ -23,14 +23,14 @@ for cot, so in df.isna().sum().items():
         print(f"{cot:24s} {so:4d} ô  {so / len(df) * 100:5.2f}%")
         ghi.append(("thiếu", cot, so))
 
-print("\n--- 2. Giá trị canh ---")
+print("\n--- 2. Giá trị đánh dấu ---")
 for cot, dieu_kien, mo_ta in [("tong_thoi_luong_phut", df["tong_thoi_luong_phut"] == 99999,
                                "bằng 99999"),
                               ("so_lan_dang_nhap", df["so_lan_dang_nhap"] < 0, "âm")]:
     print(f"{cot:24s} {mo_ta:12s} {dieu_kien.sum():3d} dòng")
-    ghi.append(("canh", cot, int(dieu_kien.sum())))
+    ghi.append(("đánh dấu", cot, int(dieu_kien.sum())))
 
-print("\n--- 3. Ngoại lai theo quy tắc 1,5 IQR ---")
+print("\n--- 3. Ngoại lai theo quy tắc 1.5 IQR ---")
 for cot in COT_SO:
     q1, q3 = df[cot].quantile(0.25), df[cot].quantile(0.75)
     iqr = q3 - q1
@@ -41,19 +41,21 @@ for cot in COT_SO:
 
 print("\n--- 4. Nhãn và kiểu dữ liệu ---")
 for cot in COT_PHAN_LOAI:
-    if df[cot].nunique() != df[cot].astype(str).str.strip().str.lower().nunique():
+    chuan = df[cot].astype(str).str.strip().str.lower()
+    if df[cot].nunique() != chuan.nunique():
         print(f"{cot:24s} nhãn không nhất quán")
         ghi.append(("nhãn", cot, df[cot].nunique()))
 for cot in df.dtypes[df.dtypes == "str"].index:
-    if df[cot].astype(str).str.contains(",").any():
+    co_phay = df[cot].astype(str).str.contains(",")
+    if co_phay.any():
         print(f"{cot:24s} cột số bị đọc thành chuỗi")
-        ghi.append(("kiểu", cot, int(df[cot].astype(str).str.contains(",").sum())))
+        ghi.append(("kiểu", cot, int(co_phay.sum())))
 
 print("\n--- 5. Dòng trùng ---")
-print("trùng hoàn toàn:", df.duplicated().sum(), "| trùng ma_sv:",
-      df.duplicated(subset=["ma_sv"]).sum())
-ghi.append(("trùng", "mọi cột", int(df.duplicated().sum())))
-ghi.append(("trùng", "ma_sv", int(df.duplicated(subset=["ma_sv"]).sum())))
+khit = int(df.duplicated().sum())
+trung_ma = int(df.duplicated(subset=["ma_sv"]).sum())
+print("trùng hoàn toàn:", khit, "| trùng ma_sv:", trung_ma)
+ghi += [("trùng", "mọi cột", khit), ("trùng", "ma_sv", trung_ma)]
 
 bao_cao = pd.DataFrame(ghi, columns=["loai", "cot", "so_dong_hoac_o"])
 bao_cao.to_csv(RA / "ch02-bao-cao-kham-pha.csv", index=False, encoding="utf-8")

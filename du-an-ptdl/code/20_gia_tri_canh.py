@@ -1,4 +1,4 @@
-"""Đổi giá trị canh thành giá trị thiếu rồi điền, và đo tác động lên thống kê và tương quan."""
+"""Đổi giá trị đánh dấu thành giá trị thiếu rồi điền, và đo tác động lên thống kê và tương quan."""
 import sys
 from pathlib import Path
 
@@ -9,7 +9,7 @@ GOC_DU_AN = Path(__file__).resolve().parent.parent
 df = pd.read_csv(GOC_DU_AN / "data" / "raw" / "sinhvien-truc-tuyen.csv", encoding="utf-8")
 
 MUC_TIEU = "diem_cuoi_ky"
-# Mỗi dòng: cột, điều kiện nhận ra giá trị canh, mô tả để in báo cáo
+# Mỗi dòng: cột, điều kiện nhận ra giá trị đánh dấu, mô tả để in báo cáo
 GIA_TRI_CANH = [
     ("tong_thoi_luong_phut",
      df["tong_thoi_luong_phut"] == 99999, "bằng 99999"),
@@ -18,7 +18,7 @@ GIA_TRI_CANH = [
 d = df.copy()
 for cot, dieu_kien, mo_ta in GIA_TRI_CANH:
     goc = d[cot]
-    # giá trị canh thành giá trị thiếu
+    # giá trị đánh dấu thành giá trị thiếu
     d[cot] = goc.mask(dieu_kien)
     trung_vi = d[cot].median()
     d[cot] = d[cot].fillna(trung_vi)

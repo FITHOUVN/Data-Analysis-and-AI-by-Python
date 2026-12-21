@@ -43,7 +43,7 @@ def ba_cach_ma_hoa(bang, p):
 
 
 def ba_muc_uu_tien(bang, p, nguong):
-    """Hai điểm cắt chia lô thành ba nhóm; nhóm giữa là nhóm điểm cắt 0,5 bỏ sót."""
+    """Hai điểm cắt chia lô thành ba nhóm; nhóm giữa là nhóm điểm cắt 0.5 bỏ sót."""
     muc = pd.cut(p, [-0.01, nguong, NGUONG_MOI_MO_HINH_DONG_Y, 1.01],
                  labels=["Chưa cần", "Cần xem lại", "Liên hệ ngay"])
     dem = muc.value_counts()
@@ -56,7 +56,7 @@ def ba_muc_uu_tien(bang, p, nguong):
     print("  precision %.4f | recall %.4f trên lô 40 dòng"
           % (precision_score(that, nhan), recall_score(that, nhan)))
     nhan_05 = (p >= NGUONG_MOI_MO_HINH_DONG_Y).astype(int)
-    print("  nếu dùng điểm cắt 0,50: %d dòng cần liên hệ, recall %.4f"
+    print("  nếu dùng điểm cắt 0.50: %d dòng cần liên hệ, recall %.4f"
           % (int(nhan_05.sum()), recall_score(that, nhan_05)))
 
 

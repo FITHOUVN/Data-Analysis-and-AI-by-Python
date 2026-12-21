@@ -30,7 +30,7 @@ MO_HINH = {
 
 
 def r2_voi_bo(mo_hinh, bo, X_tr, X_te, y_tr, y_te) -> float:
-    """Huấn luyện với một bộ chuẩn hóa rồi trả về R2 trên tập kiểm tra."""
+    """Huấn luyện với một bộ chuẩn hóa rồi trả về R2 trên tập kiểm thử."""
     if bo is None:
         return r2_score(y_te, mo_hinh.fit(X_tr, y_tr).predict(X_te))
     bo = bo.fit(X_tr)                                   # chỉ khớp trên tập huấn luyện
@@ -59,7 +59,7 @@ def main() -> None:
     bo = StandardScaler().fit(X_tr)
     quen = KNeighborsRegressor(n_neighbors=10).fit(bo.transform(X_tr), y_tr)
     print()
-    print("R2 khi quên chuẩn hóa tập kiểm tra = %.4f" % r2_score(y_te, quen.predict(X_te)))
+    print("R2 khi quên chuẩn hóa tập kiểm thử = %.4f" % r2_score(y_te, quen.predict(X_te)))
 
 
 if __name__ == "__main__":

@@ -4,7 +4,7 @@ Chạy từ gốc dự án:
     uvicorn --app-dir code 75_api_du_doan:app --port 8000
 Tài liệu tự sinh: http://127.0.0.1:8000/docs
 
-Mô hình, hợp đồng dữ liệu vào, mã băm và ngưỡng 0,2727 đều lấy từ 69_du_doan.py,
+Mô hình, hợp đồng dữ liệu vào, mã băm và ngưỡng 0.2727 đều lấy từ 69_du_doan.py,
 không khai lại ở đây: một ngưỡng viết ở hai chỗ là một ngưỡng sẽ lệch nhau.
 """
 import importlib.util
@@ -23,15 +23,15 @@ GOC_DU_AN = Path(__file__).resolve().parent.parent
 FILE_CLI = GOC_DU_AN / "code" / "69_du_doan.py"
 TOI_DA_MOT_LO = 500          # chặn ở lớp khai báo, trước khi dựng DataFrame
 # Cận trên nghiệp vụ mà MIEN_NGHIEP_VU của Chương 9 để ngỏ. Căn cứ: một học kỳ 15 tuần,
-# không ai học quá 8 giờ mỗi ngày suốt 15 tuần (15*7*8*60 = 50.400 phút) và không ai
-# nộp muộn hơn cả học kỳ (15*7*24 = 2.520 giờ). Chỗ đúng của hai cận này là hồ sơ mô hình.
+# không ai học quá 8 giờ mỗi ngày suốt 15 tuần (15*7*8*60 = 50,400 phút) và không ai
+# nộp muộn hơn cả học kỳ (15*7*24 = 2,520 giờ). Chỗ đúng của hai cận này là hồ sơ mô hình.
 CAN_TREN_NGHIEP_VU = {"tong_thoi_luong_phut": 50400, "nop_tre_tb_gio": 2520}
-# Khoảng quan sát trên 2.409 dòng huấn luyện (mục 8.2.1). KHÔNG dùng để từ chối yêu cầu:
+# Khoảng quan sát trên 2,409 dòng huấn luyện (mục 8.2.1). KHÔNG dùng để từ chối yêu cầu:
 # chỉ dùng để đánh dấu trong phản hồi rằng dự đoán đang ngoại suy.
-KHOANG_HUAN_LUYEN = {"so_lan_dang_nhap": (1, 100), "tong_thoi_luong_phut": (20, 2198),
+KHOANG_HUAN_LUYEN = {"so_lan_dang_nhap": (1, 100), "tong_thoi_luong_phut": (20, 2151),
                      "ty_le_hoan_thanh_video": (0.0, 1.0), "so_bai_tap_nop": (0, 10),
                      "diem_tb_bai_tap": (0.0, 10.0), "so_lan_dien_dan": (0, 14),
-                     "nop_tre_tb_gio": (0.0, 644.0), "diem_giua_ky": (0.0, 10.0)}
+                     "nop_tre_tb_gio": (0.0, 420.0), "diem_giua_ky": (0.0, 10.0)}
 log = logging.getLogger("api_du_doan")
 
 

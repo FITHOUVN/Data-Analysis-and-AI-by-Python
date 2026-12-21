@@ -28,17 +28,17 @@ BUOC_DA_LAM = {
     "dac_trung_so": COT_SO,
     "dac_trung_phan_loai": DAC_TRUNG_PL,
     "cot_bo_khoi_dac_trung": {
-        "ma_sv": "định danh, 3000 giá trị khác nhau, 595/601 mã của tập kiểm tra là mã lạ",
+        "ma_sv": "định danh, 3000 giá trị khác nhau, 595/601 mã của tập kiểm thử là mã lạ",
         "ngay_dang_ky": "chỉ 2 tháng khác nhau, không mang thông tin phân biệt",
-        "tinh_thanh": "16 mức, thêm 16 cột mà R2 giảm 0,0019",
-        "ket_qua": "suy ra trực tiếp từ diem_cuoi_ky bằng ngưỡng 4,0; là mục tiêu của Chương 6",
+        "tinh_thanh": "16 mức, thêm 16 cột mà R2 giảm 0.0019",
+        "ket_qua": "suy ra trực tiếp từ diem_cuoi_ky bằng ngưỡng 4.0; là mục tiêu của Chương 6",
     },
     "muc_tieu_hoi_quy": MUC_TIEU,
     "muc_tieu_phan_loai": "ket_qua",
     "chia_tap": "train_test_split(test_size=0.2, random_state=42)",
     "chuan_hoa": "StandardScaler cho 8 cột số, khớp chỉ trên tập huấn luyện",
     "ma_hoa": "OneHotEncoder(handle_unknown='ignore', sparse_output=False) cho 6 cột phân loại",
-    "dong_trung_vuot_bien": "6 dòng tập kiểm tra có bản sinh đôi trong tập huấn luyện",
+    "dong_trung_vuot_bien": "6 dòng tập kiểm thử có bản sinh đôi trong tập huấn luyện",
 }
 
 
@@ -66,7 +66,7 @@ def ghi_ra_file(X_tr, X_te, y_tr, y_te, tien) -> None:
 
 
 def so_csv_voi_parquet(d: pd.DataFrame) -> None:
-    """So dung lượng và khả năng giữ kiểu của hai định dạng, trên bảng 3.012 dòng × 19 cột."""
+    """So dung lượng và khả năng giữ kiểu của hai định dạng, trên bảng 3,012 dòng × 19 cột."""
     csv, pq = RA / "ch04-bang-day-du.csv", RA / "ch04-bang-day-du.parquet"
     d.to_csv(csv, index=False, encoding="utf-8")
     d.to_parquet(pq, index=False)
@@ -88,7 +88,7 @@ def kiem_nghiem_thu(tien) -> None:
     print("Số đặc trưng sau biến đổi:", a.shape[1], "| ba cột cuối:")
     for c in a.columns[-3:]:
         print("  ", c)
-    print("Trung bình tám cột số của tập kiểm tra sau chuẩn hóa:")
+    print("Trung bình tám cột số của tập kiểm thử sau chuẩn hóa:")
     print(" ", [round(float(v), 4) for v in a.iloc[:, :8].mean()])
 
 
@@ -97,11 +97,11 @@ def main() -> None:
     X_tr, X_te, y_tr, y_te, tien = chuan_bi(d)
     print("Bỏ khỏi đặc trưng:", ", ".join(COT_BO))
     print("Đặc trưng:", len(COT_SO), "cột số +", len(DAC_TRUNG_PL), "cột phân loại")
-    print("Tập huấn luyện", X_tr.shape, "| tập kiểm tra", X_te.shape)
+    print("Tập huấn luyện", X_tr.shape, "| tập kiểm thử", X_te.shape)
     ghi_ra_file(X_tr, X_te, y_tr, y_te, tien)
-    print("\n-- CSV so với Parquet trên bảng 3.012 dòng × 19 cột --")
+    print("\n-- CSV so với Parquet trên bảng 3,012 dòng × 19 cột --")
     so_csv_voi_parquet(d)
-    print("\n-- Kiểm nghiệm thu: nạp lại và chạy lại --")
+    print("\n-- Kiểm tra kết quả cuối cùng: nạp lại và chạy lại --")
     kiem_nghiem_thu(tien)
 
 

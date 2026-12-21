@@ -67,7 +67,7 @@ def main() -> None:
     bang["kiem_lai"] = bang["don_vi_goc"] * bang["do_lech_chuan"]
     print(bang.round({"don_vi_goc": 6, "da_chuan_hoa": 4,
                       "do_lech_chuan": 4, "kiem_lai": 4}).to_string())
-    print("\nR2 trên tập kiểm tra: thang gốc %.4f | thang đã chuẩn hóa %.4f"
+    print("\nR2 trên tập kiểm thử: thang gốc %.4f | thang đã chuẩn hóa %.4f"
           % (r2_score(y_te, hs_tho.attrs["mo_hinh"].predict(X_te)),
              r2_score(y_te, hs.attrs["mo_hinh"].predict(X_te))))
     cap = [t for t in hs.index if "hinh_thuc_hoc" in t]

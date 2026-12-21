@@ -35,7 +35,7 @@ def mot_luot(tien, X_tr, X_te, y_tr, y_te, **tham_so) -> dict:
     d = mo.predict(X_te)
     return {"so_la": mo.named_steps["cay"].get_n_leaves(),
             "R2_huan_luyen": round(r_tr, 4),
-            "R2_kiem_tra": round(r2_score(y_te, d), 4),
+            "R2_kiem_thu": round(r2_score(y_te, d), 4),
             "khoang_cach": round(r_tr - r2_score(y_te, d), 4),
             "MAE": round(mean_absolute_error(y_te, d), 3),
             "RMSE": round(root_mean_squared_error(y_te, d), 3)}
@@ -63,7 +63,7 @@ def quet_so_mau_la(tien, X_tr, X_te, y_tr, y_te) -> None:
 
 
 def chon_bang_tap_kiem_dinh(tien, X_tr, X_te, y_tr, y_te) -> None:
-    """Chọn max_depth trên tập kiểm định tách từ tập huấn luyện, rồi đo MỘT lần trên kiểm tra."""
+    """Chọn max_depth trên validation set tách từ tập huấn luyện, rồi đo MỘT lần trên kiểm thử."""
     X_con, X_kd, y_con, y_kd = train_test_split(X_tr, y_tr, test_size=0.2, random_state=42)
     print("Còn lại %d dòng | kiểm định %d dòng" % (len(X_con), len(X_kd)))
     dong = []
@@ -80,7 +80,7 @@ def chon_bang_tap_kiem_dinh(tien, X_tr, X_te, y_tr, y_te) -> None:
     cuoi = Pipeline([("tien", clone(tien)),
                      ("cay", DecisionTreeRegressor(max_depth=tot, random_state=42))])
     cuoi.fit(X_tr, y_tr)
-    print("Chọn max_depth=%s trên kiểm định | khớp lại trên cả %d dòng | R2 kiểm tra %.4f"
+    print("Chọn max_depth=%s trên kiểm định | khớp lại trên cả %d dòng | R2 kiểm thử %.4f"
           % (tot, len(X_tr), r2_score(y_te, cuoi.predict(X_te))))
 
 
@@ -94,7 +94,7 @@ def main() -> None:
     chot = mot_luot(tien, X_tr, X_te, y_tr, y_te, max_depth=8, min_samples_leaf=20)
     print(pd.DataFrame([chot]).to_string(index=False))
     print("1%% số dòng huấn luyện = %.0f dòng" % (len(X_tr) * 0.01))
-    print("\n-- Chọn siêu tham số bằng tập kiểm định, không nhìn tập kiểm tra --")
+    print("\n-- Chọn siêu tham số bằng validation set, không nhìn tập kiểm thử --")
     chon_bang_tap_kiem_dinh(tien, X_tr, X_te, y_tr, y_te)
 
 

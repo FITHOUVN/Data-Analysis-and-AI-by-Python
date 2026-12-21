@@ -40,7 +40,7 @@ print(nho.groupby("hinh_thuc_hoc")["diem_cuoi_ky"].agg(np.std).round(4))   # KH�
 print()
 print(nho.groupby("hinh_thuc_hoc")["diem_cuoi_ky"].agg("std").round(4))    # cách đúng
 
-# Tương quan với biến mục tiêu, và tác động của 14 giá trị canh lên hệ số
+# Tương quan với biến mục tiêu, và tác động của 14 giá trị đánh dấu lên hệ số
 print()
 print(df[COT_SO].corr(numeric_only=True)["diem_cuoi_ky"]
       .sort_values(ascending=False).round(3))

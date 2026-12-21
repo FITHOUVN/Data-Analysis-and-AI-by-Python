@@ -1,6 +1,6 @@
-"""Sinh bộ dữ liệu mô phỏng dùng xuyên suốt sách.
+"""Sinh tập dữ liệu mô phỏng dùng xuyên suốt sách.
 
-Bộ dữ liệu mô tả kết quả học tập một học phần trực tuyến của 3.000 sinh viên tại một
+Tập dữ liệu mô tả kết quả học tập một học phần trực tuyến của 3,000 sinh viên tại một
 trung tâm đào tạo trực tuyến giả định. Toàn bộ số liệu là MÔ PHỎNG, không phải dữ liệu
 thật của bất kỳ người học nào.
 
@@ -12,7 +12,7 @@ Sinh ra trong ../du-an-ptdl/data/raw/:
     sinhvien-truc-tuyen.xlsx      cùng nội dung, định dạng Excel (chương 2, mục đọc file Excel)
     tinh-thanh.csv                bảng tra vùng miền theo tỉnh thành
 
-Cùng một giá trị SEED luôn cho ra đúng một bộ dữ liệu, nên mọi con số in trong sách
+Cùng một giá trị SEED luôn cho ra đúng một tập dữ liệu, nên mọi con số in trong sách
 đều tái lập được.
 """
 

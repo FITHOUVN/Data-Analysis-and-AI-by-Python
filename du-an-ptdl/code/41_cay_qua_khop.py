@@ -30,7 +30,7 @@ def nap_goi():
 def do_hai_tap(ten: str, mo, X_tr, X_te, y_tr, y_te) -> list:
     """Đo một mô hình trên cả hai tập và tính khoảng cách tổng quát hóa."""
     dong = []
-    for nhan, X, y in (("huấn luyện", X_tr, y_tr), ("kiểm tra", X_te, y_te)):
+    for nhan, X, y in (("huấn luyện", X_tr, y_tr), ("kiểm thử", X_te, y_te)):
         d = mo.predict(X)
         dong.append({"mo_hinh": ten, "tap": nhan,
                      "MAE": round(mean_absolute_error(y, d), 3),
@@ -65,10 +65,10 @@ def main() -> None:
     for ten in bang["mo_hinh"].unique():
         p = bang[bang["mo_hinh"] == ten].set_index("tap")["R2"]
         print("%-20s khoảng cách tổng quát hóa theo R2: %+.4f"
-              % (ten, p["huấn luyện"] - p["kiểm tra"]))
-    r_cay = bang[(bang["mo_hinh"] == "cây không giới hạn") & (bang["tap"] == "kiểm tra")]
-    r_tt = bang[(bang["mo_hinh"] == "tuyến tính") & (bang["tap"] == "kiểm tra")]
-    print("Cây kém mô hình tuyến tính %.4f điểm R2 trên tập kiểm tra"
+              % (ten, p["huấn luyện"] - p["kiểm thử"]))
+    r_cay = bang[(bang["mo_hinh"] == "cây không giới hạn") & (bang["tap"] == "kiểm thử")]
+    r_tt = bang[(bang["mo_hinh"] == "tuyến tính") & (bang["tap"] == "kiểm thử")]
+    print("Cây kém mô hình tuyến tính %.4f điểm R2 trên tập kiểm thử"
           % (float(r_tt["R2"].iloc[0]) - float(r_cay["R2"].iloc[0])))
 
 

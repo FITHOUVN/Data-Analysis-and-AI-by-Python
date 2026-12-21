@@ -4,7 +4,7 @@ Chạy từ gốc dự án:
     python code/78_do_api.py lop-kiem      # ba lớp kiểm và ca đi lọt
     python code/78_do_api.py lo-hay-le      # một lô so với nhiều yêu cầu lẻ
     python code/78_do_api.py phan-hoi-422   # kích thước và nội dung phản hồi 422
-    python code/78_do_api.py cho-theo-giai-doan   # mức chờ áp cho từng giai đoạn
+    python code/78_do_api.py cho-theo-giai-doan   # thời gian chờ áp cho từng giai đoạn
     python code/78_do_api.py nap khoi-dong  # nạp mô hình khi khởi động
     python code/78_do_api.py nap trong-yeu-cau
 Hai lệnh "nap" phải chạy mỗi lệnh trong một tiến trình mới, vì thứ chúng đo là chi phí
@@ -96,8 +96,8 @@ def lo_hay_le() -> None:
                 assert c.post("/du-doan", json=h).status_code == 200
             t_le = (time.perf_counter() - t0) * 1000
             # Tỉ số tính từ GIÁ TRỊ GỐC, không từ hai con số đã làm tròn in ở cùng dòng, nên
-            # chia lại hai con số ấy có thể ra khác: 731,5 chia 14,6 cho 50,10 trong khi tỉ
-            # số thật là 50,31. Bảng in trong sách nói rõ điều đó ở chú thích bảng.
+            # chia lại hai con số ấy có thể ra khác: 731.5 chia 14.6 cho 50.10 trong khi tỉ
+            # số thật là 50.31. Bảng in trong sách nói rõ điều đó ở chú thích bảng.
             print("  lần %d: một lô 40 bản ghi %.1f ms | 40 yêu cầu lẻ %.1f ms | tỉ số %.1f"
                   % (lan + 1, t_lo, t_le, t_le / t_lo))
         than = json.dumps({"ho_so": HO_SO}).encode()
@@ -208,13 +208,13 @@ def _may_chu_ngu(s: socket.socket, ngu: float) -> None:
 
 
 def cho_theo_giai_doan() -> None:
-    """Mức chờ của httpx áp cho TỪNG GIAI ĐOẠN, không cho tổng một lời gọi.
+    """Thời gian chờ của httpx áp cho TỪNG GIAI ĐOẠN, không cho tổng một lời gọi.
 
     Hai phản ví dụ, mỗi cái dựng bằng một máy chủ socket thô vì không máy chủ thật
     nào chịu chậm theo yêu cầu: (1) gửi nhỏ giọt, khe giữa hai byte luôn dưới mức
-    chờ, nên mức chờ đọc được tính lại mỗi lần có byte về và cả lời gọi vượt xa mức
-    chờ; (2) timeout=None truyền ở lời gọi đè mức chờ của Client, nên một lời gọi
-    "có chữ timeout" và "đi qua Client đã khai timeout" vẫn không có mức chờ nào.
+    chờ, nên thời gian chờ đọc được tính lại mỗi lần có byte về và cả lời gọi vượt xa giá
+    trị đó; (2) timeout=None truyền ở lời gọi đè thời gian chờ của Client, nên một lời gọi
+    "có chữ timeout" và "đi qua Client đã khai timeout" vẫn không có thời gian chờ nào.
     """
     than, nghi, cho = b'{"x":123456789}', 1.0, 3.0
     s, cong = _mo_cong()
@@ -222,7 +222,7 @@ def cho_theo_giai_doan() -> None:
                      daemon=True).start()
     t0 = time.perf_counter()
     r = httpx.get("http://127.0.0.1:%d/" % cong, timeout=cho)
-    print("  nhỏ giọt %d byte, khe %.1f s (dưới mức chờ %.1f s): mã %d sau %.1f s"
+    print("  nhỏ giọt %d byte, khe %.1f s (dưới thời gian chờ %.1f s): mã %d sau %.1f s"
           % (len(than), nghi, cho, r.status_code, time.perf_counter() - t0))
 
     ngu = 8.0

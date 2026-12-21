@@ -36,12 +36,12 @@ def ong(tien, mo_hinh):
 
 
 def lam_ngheo_lop_duong(X_tr, y_tr, X_te, y_te, tien):
-    """Giữ nguyên tập kiểm tra, chỉ làm lớp dương của tập huấn luyện thưa dần."""
+    """Giữ nguyên tập kiểm thử, chỉ làm lớp dương của tập huấn luyện thưa dần."""
     rng = np.random.default_rng(42)
     duong = y_tr[y_tr == 1].index.to_numpy()
     am = y_tr[y_tr == 0].index.to_numpy()
     print("  tỉ lệ | n dương | recall | precision |   F1   |  AUC   | TP | FN"
-          " | ngưỡng cho recall 0,60")
+          " | ngưỡng cho recall 0.60")
     for ti in (0.179, 0.10, 0.05, 0.02, 0.01):
         if ti >= 0.179:
             giu = y_tr.index.to_numpy()
@@ -116,7 +116,7 @@ def hieu_qua_nhieu_lan_chia(X, y, tien, tao, ten_mo, so_lan=10):
 
 def main() -> None:
     X, y, X_tr, X_te, y_tr, y_te, tien = nap_goi()
-    print("huấn luyện %d dòng (dương %d, %.2f%%) | kiểm tra %d dòng (dương %d)\n"
+    print("huấn luyện %d dòng (dương %d, %.2f%%) | kiểm thử %d dòng (dương %d)\n"
           % (len(y_tr), int(y_tr.sum()), 100 * y_tr.mean(), len(y_te), int(y_te.sum())))
 
     print("-- 7.4.1 làm lớp dương của tập huấn luyện thưa dần --")

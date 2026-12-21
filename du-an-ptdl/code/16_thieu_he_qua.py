@@ -32,7 +32,7 @@ print("\nMức hay gặp nhất của tinh_thanh:", hay_gap,
 print("Nếu điền bằng mức hay gặp nhất :", int((df["tinh_thanh"].fillna(hay_gap) == hay_gap).sum()),
       "dòng, nhóm thiếu không còn truy lại được")
 
-# Trung vị tính trên toàn bộ dữ liệu khác trung vị tính trên tập huấn luyện
+# Trung vị tính trên toàn tập dữ liệu khác trung vị tính trên tập huấn luyện
 tr, te = train_test_split(df, test_size=0.2, random_state=42)
 print("\nTrung vị tong_thoi_luong_phut toàn bộ    :", df["tong_thoi_luong_phut"].median())
 print("Trung vị tong_thoi_luong_phut tập huấn luyện:", tr["tong_thoi_luong_phut"].median())

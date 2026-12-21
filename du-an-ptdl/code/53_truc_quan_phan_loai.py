@@ -66,10 +66,10 @@ def ve_roc(hai_mo, X_te, y_te) -> None:
             curve_kwargs={"color": "black", "linestyle": kieu, "linewidth": 1.4},
             plot_chance_level=(thu_tu == len(hai_mo) - 1),
             chance_level_kw={"color": "black", "linestyle": ":", "linewidth": 1.0,
-                             "label": "Đoán ngẫu nhiên (AUC = 0,5)"})
+                             "label": "Đoán ngẫu nhiên (AUC = 0.5)"})
     o.set_xlabel("Tỉ lệ dương giả (FPR)")
     o.set_ylabel("Tỉ lệ dương thật (TPR, bằng recall)")
-    o.set_title("Đường ROC trên 603 dòng kiểm tra")
+    o.set_title("Đường ROC trên 603 dòng kiểm thử")
     o.legend(loc="lower right")
     o.grid(True, linewidth=0.3)
     fig.tight_layout()

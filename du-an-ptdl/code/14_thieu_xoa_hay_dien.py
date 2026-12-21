@@ -24,7 +24,7 @@ print("Tổng số ô thiếu              :", so_o_thieu, "/", df.size,
       "=", round(so_o_thieu / df.size * 100, 2), "%")
 
 # Thiếu bao nhiêu thì điền còn đáng tin: khoét thêm ô thiếu rồi điền trung vị và đo lại
-# 2.861 dòng đủ
+# 2,861 dòng đủ
 day = df.dropna(subset=["diem_giua_ky"]).reset_index(drop=True)
 goc_corr = day["diem_giua_ky"].corr(day["diem_cuoi_ky"])
 goc_std = day["diem_giua_ky"].std()

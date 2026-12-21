@@ -49,11 +49,11 @@ def dung_bai_toan(bang):
 def nghiem_thu(bang, X_tr, X_te, y_tr, y_te) -> None:
     """Bốn con số phải kiểm trước khi huấn luyện mô hình phân loại nào."""
     print("Bảng đầy đủ", bang.shape, "| đặc trưng", X_tr.shape[1], "cột")
-    print("Tập huấn luyện", X_tr.shape, "| tập kiểm tra", X_te.shape)
+    print("Tập huấn luyện", X_tr.shape, "| tập kiểm thử", X_te.shape)
     print("Lớp dương '%s': cả bảng %d (%.2f%%)"
           % (LOP_DUONG, int(y_tr.sum() + y_te.sum()),
              float((y_tr.sum() + y_te.sum()) / (len(y_tr) + len(y_te))) * 100))
-    print("   huấn luyện %d (%.2f%%) | kiểm tra %d (%.2f%%)"
+    print("   huấn luyện %d (%.2f%%) | kiểm thử %d (%.2f%%)"
           % (int(y_tr.sum()), float(y_tr.mean()) * 100,
              int(y_te.sum()), float(y_te.mean()) * 100))
     print("Số ô thiếu trong đặc trưng:", int(X_tr.isna().sum().sum()),
@@ -102,7 +102,7 @@ def do_ro_ri(bang, tien) -> None:
 
 
 def dung_moc(X_tr, X_te, y_tr, y_te) -> None:
-    """Bốn mô hình mốc của scikit-learn, trên cùng tập kiểm tra."""
+    """Bốn mô hình mốc của scikit-learn, trên cùng tập kiểm thử."""
     dong = []
     for cach, nhan in (("most_frequent", "luôn đoán lớp đa số"),
                        ("stratified", "ngẫu nhiên theo tỉ lệ lớp"),

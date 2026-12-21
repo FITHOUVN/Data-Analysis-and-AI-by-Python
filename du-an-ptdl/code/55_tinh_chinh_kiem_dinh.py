@@ -1,4 +1,4 @@
-"""Tinh chỉnh siêu tham số trên MỘT tập kiểm định tách riêng, và cái giá của cách đó (mục 7.2)."""
+"""Tinh chỉnh siêu tham số trên MỘT validation set tách riêng, và cái giá của cách đó (mục 7.2)."""
 import sys
 import time
 from pathlib import Path
@@ -63,10 +63,10 @@ def duong_cong_kiem_dinh(tien, A, a, V, v):
 
 
 def luoi_hai_chieu(tien, A, a, V, v):
-    """Quét lưới max_depth x min_samples_leaf trên tập kiểm định."""
+    """Quét lưới max_depth x min_samples_leaf trên validation set."""
     t0 = time.perf_counter()
     diem = {}
-    print("-- lưới hai chiều trên tập kiểm định (cột: min_samples_leaf = %s) --"
+    print("-- lưới hai chiều trên validation set (cột: min_samples_leaf = %s) --"
           % ", ".join(str(l) for l in LA))
     for s in SAU:
         for l in LA:
@@ -98,12 +98,12 @@ def doi_hat_kiem_dinh(tien, X_tr, y_tr, X_te, y_te):
         k = max(diem, key=diem.get)
         r_t, _ = khop_do(tien, X_tr, y_tr, X_te, y_te, max_depth=k[0],
                          min_samples_leaf=k[1])
-        print("  hạt %-5d chọn d%d-l%-3d | R2 kiểm định %.4f | R2 kiểm tra %.4f"
+        print("  hạt %-5d chọn d%d-l%-3d | R2 kiểm định %.4f | R2 kiểm thử %.4f"
               % (hat, k[0], k[1], diem[k], r_t))
 
 
 def do_ngau_nhien(tien, A, a, V, v, so_lan_toi_da=200):
-    """Dò ngẫu nhiên trên một không gian ba chiều lớn, vẫn đo trên tập kiểm định."""
+    """Dò ngẫu nhiên trên một không gian ba chiều lớn, vẫn đo trên validation set."""
     kg_sau = list(range(2, 21)) + [None]
     kg_la = list(range(1, 51))
     kg_chia = list(range(2, 41))
@@ -135,18 +135,18 @@ def tach_hai_thanh_phan(tien, A, a, V, v, X_te, y_te):
             kt.append(r2_score(y_te, mo.predict(X_te)))
     kd, kt = np.array(kd), np.array(kt)
     print("-- 42 cấu hình, cùng khớp trên %d dòng --" % len(a))
-    print("  trung bình (R2 kiểm định − R2 kiểm tra) trên cả lưới %+.4f | độ lệch chuẩn %.4f"
+    print("  trung bình (R2 kiểm định − R2 kiểm thử) trên cả lưới %+.4f | độ lệch chuẩn %.4f"
           % ((kd - kt).mean(), (kd - kt).std(ddof=1)))
     j = int(np.argmax(kd))
-    print("  cấu hình thắng: kiểm định %.4f | kiểm tra %.4f | hiệu %+.4f"
+    print("  cấu hình thắng: kiểm định %.4f | kiểm thử %.4f | hiệu %+.4f"
           % (kd[j], kt[j], kd[j] - kt[j]))
-    print("  cấu hình có R2 KIỂM TRA cao nhất: kiểm tra %.4f | kiểm định %.4f"
+    print("  cấu hình có R2 KIỂM THỬ cao nhất: kiểm thử %.4f | kiểm định %.4f"
           % (kt.max(), kd[int(np.argmax(kt))]))
     return kd, kt
 
 
 def lam_phat_theo_so_ung_vien(kd, kt, ten_bo, cac_k, so_lan_boc=2000):
-    """Chọn bản tốt nhất trong k ứng viên rồi xem con số kiểm định vượt kiểm tra bao nhiêu."""
+    """Chọn bản tốt nhất trong k ứng viên rồi xem con số kiểm định vượt kiểm thử bao nhiêu."""
     rng = np.random.default_rng(7)
     print("-- lạm phát theo số ứng viên, %s --" % ten_bo)
     for k in cac_k:
@@ -156,7 +156,7 @@ def lam_phat_theo_so_ung_vien(kd, kt, ten_bo, cac_k, so_lan_boc=2000):
             j = idx[int(np.argmax(kd[idx]))]
             m1.append(kd[j])
             m2.append(kt[j])
-        print("  k=%-4d | R2 kiểm định của bản thắng %.4f | R2 kiểm tra %.4f | lạm phát %+.4f"
+        print("  k=%-4d | R2 kiểm định của bản thắng %.4f | R2 kiểm thử %.4f | lạm phát %+.4f"
               % (k, float(np.mean(m1)), float(np.mean(m2)),
                  float(np.mean(m1)) - float(np.mean(m2))))
 
@@ -186,7 +186,7 @@ def ung_vien_khac_nhau_that(tien, A, a, V, v, X_te, y_te, so_ung_vien=100):
 def main() -> None:
     X_tr, X_te, y_tr, y_te, tien = nap_goi()
     A, V, a, v = train_test_split(X_tr, y_tr, test_size=0.2, random_state=42)
-    print("tập còn lại %d dòng | tập kiểm định %d dòng\n" % (len(a), len(v)))
+    print("tập còn lại %d dòng | validation set %d dòng\n" % (len(a), len(v)))
 
     duong_cong_kiem_dinh(tien, A, a, V, v)
     print()
@@ -194,14 +194,14 @@ def main() -> None:
     tot = max(diem, key=diem.get)
     r_te, mo_tot = khop_do(tien, X_tr, y_tr, X_te, y_te, max_depth=tot[0],
                            min_samples_leaf=tot[1])
-    print("  khớp lại cấu hình d%d-l%d trên 2.409 dòng, đo một lần trên tập kiểm tra: R2 %.4f"
+    print("  khớp lại cấu hình d%d-l%d trên 2,409 dòng, đo một lần trên tập kiểm thử: R2 %.4f"
           % (tot[0], tot[1], r_te))
     for nhan, tham_so in (("d8-l20, cấu hình chốt của Chương 5", {"max_depth": 8,
                                                                  "min_samples_leaf": 20}),
                           ("d6, cấu hình của Quy trình 5.5", {"max_depth": 6})):
         r_kd, _ = khop_do(tien, A, a, V, v, **tham_so)
         r_kt, _ = khop_do(tien, X_tr, y_tr, X_te, y_te, **tham_so)
-        print("  %-36s R2 kiểm định %.4f | R2 kiểm tra %.4f" % (nhan, r_kd, r_kt))
+        print("  %-36s R2 kiểm định %.4f | R2 kiểm thử %.4f" % (nhan, r_kd, r_kt))
     joblib.dump(mo_tot, THU_MUC_MO_HINH / "ch07-cay-tap-kiem-dinh.joblib")
     print("  đã lưu models/ch07-cay-tap-kiem-dinh.joblib")
 

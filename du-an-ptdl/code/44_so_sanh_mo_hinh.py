@@ -1,4 +1,4 @@
-"""So sáu mô hình trên cùng tập kiểm tra, kèm ba con số của mọi so sánh (mục 5.4.3)."""
+"""So sáu mô hình trên cùng tập kiểm thử, kèm ba con số của mọi so sánh (mục 5.4.3)."""
 import sys
 import time
 from pathlib import Path
@@ -41,7 +41,7 @@ def nap_goi():
 
 
 def khop_tat_ca(tien, X_tr, X_te, y_tr, y_te):
-    """Khớp từng mô hình trên cùng tập huấn luyện, đo trên cùng tập kiểm tra."""
+    """Khớp từng mô hình trên cùng tập huấn luyện, đo trên cùng tập kiểm thử."""
     dong, du_doan = [], {}
     for ten, goc in MO_HINH.items():
         t0 = time.perf_counter()

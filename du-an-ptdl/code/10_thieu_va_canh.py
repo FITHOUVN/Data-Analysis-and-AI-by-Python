@@ -1,4 +1,4 @@
-"""Đếm và định vị giá trị thiếu, rồi tìm giá trị canh bằng miền giá trị hợp lý."""
+"""Đếm và định vị giá trị thiếu, rồi tìm giá trị đánh dấu bằng miền giá trị hợp lý."""
 import sys
 from pathlib import Path
 
@@ -21,7 +21,7 @@ print("Tổng số ô thiếu                :", df.isna().sum().sum())
 print("\nĐiểm cuối kỳ của nhóm thiếu và nhóm không thiếu điểm giữa kỳ:")
 print(df.groupby(df["diem_giua_ky"].isna())["diem_cuoi_ky"].agg(["count", "mean"]).round(3))
 
-# Giá trị canh: đếm số dòng nằm ngoài miền hợp lý đã viết trước khi xem dữ liệu
+# Giá trị đánh dấu: đếm số dòng nằm ngoài miền hợp lý đã viết trước khi xem dữ liệu
 print("\ntong_thoi_luong_phut bằng 99999:", (df["tong_thoi_luong_phut"] == 99999).sum())
 print("so_lan_dang_nhap âm            :", (df["so_lan_dang_nhap"] < 0).sum())
 print("nop_tre_tb_gio trên 100 giờ    :", (df["nop_tre_tb_gio"] > 100).sum())

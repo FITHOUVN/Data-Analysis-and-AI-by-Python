@@ -27,7 +27,7 @@ def nap_goi():
 def do_theo_cap(mo_hinh, X_tr, X_te, y_tr, y_te) -> pd.DataFrame:
     """Đo cùng một mô hình trên cả hai tập: chênh lệch mới là dấu hiệu quá khớp."""
     dong = []
-    for nhan, X, y in (("huấn luyện", X_tr, y_tr), ("kiểm tra", X_te, y_te)):
+    for nhan, X, y in (("huấn luyện", X_tr, y_tr), ("kiểm thử", X_te, y_te)):
         d = mo_hinh.predict(X)
         dong.append({"tập": nhan,
                      "MAE": round(mean_absolute_error(y, d), 3),
@@ -45,7 +45,7 @@ def main() -> None:
     print(bang.to_string(index=False))
     print("Chênh lệch R2 giữa hai tập: %+.4f"
           % (bang.loc[0, "R2"] - bang.loc[1, "R2"]))
-    print("Năm dự đoán đầu của tập kiểm tra:",
+    print("Năm dự đoán đầu của tập kiểm thử:",
           [round(float(v), 2) for v in mo.predict(X_te)[:5]])
     print("Năm giá trị thực tương ứng    :",
           [round(float(v), 2) for v in y_te.iloc[:5]])

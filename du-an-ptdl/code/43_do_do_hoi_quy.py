@@ -42,7 +42,7 @@ def bon_do_do(y_te, du_goc) -> None:
 
 def do_nhay_voi_sai_so_lon(y_te, du_goc, sai) -> None:
     """Bỏ mười ca sai nặng nhất rồi đo lại: RMSE tụt nhiều hơn MAE."""
-    te_nhat = np.argsort(-sai)[:10]
+    te_nhat = np.argsort(-sai, kind="stable")[:10]
     giu = np.ones(len(sai), dtype=bool)
     giu[te_nhat] = False
     mae_truoc = mean_absolute_error(y_te, du_goc)
@@ -64,7 +64,7 @@ def r2_bang_tay(y_te, du_goc) -> None:
     sst = float(((y_te - y_te.mean()) ** 2).sum())
     print("SSE %.2f | SST %.2f | 1 - SSE/SST = %.4f | r2_score = %.4f"
           % (sse, sst, 1 - sse / sst, r2_score(y_te, du_goc)))
-    print("Phương sai mục tiêu trên tập kiểm tra: %.4f | RMSE %.4f"
+    print("Phương sai mục tiêu trên tập kiểm thử: %.4f | RMSE %.4f"
           % (y_te.var(ddof=0), root_mean_squared_error(y_te, du_goc)))
 
 
@@ -73,7 +73,7 @@ def main() -> None:
     mo = Pipeline([("tien", clone(tien)), ("mo_hinh", LinearRegression())])
     mo.fit(X_tr, y_tr)
     du_goc = mo.predict(X_te)
-    print("-- Bốn độ đo của mô hình tuyến tính trên tập kiểm tra --")
+    print("-- Bốn độ đo của mô hình tuyến tính trên tập kiểm thử --")
     sai = bon_do_do(y_te, du_goc)
     print("\n-- Độ nhạy của hai độ đo với sai số lớn --")
     do_nhay_voi_sai_so_lon(y_te, du_goc, sai)

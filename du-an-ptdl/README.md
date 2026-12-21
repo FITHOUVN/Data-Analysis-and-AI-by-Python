@@ -38,9 +38,9 @@ tuyến. Bản Excel cùng nội dung: `sinhvien-truc-tuyen.xlsx`. Bảng tra v�
 
 **Toàn bộ số liệu là dữ liệu mô phỏng, không phải dữ liệu thật của bất kỳ sinh viên nào.** Dữ liệu
 được sinh bằng `../cong-cu/sinh_du_lieu.py` với hạt ngẫu nhiên cố định, nên chạy lại chương trình đó
-luôn cho ra đúng bộ dữ liệu này và mọi con số in trong sách đều tái lập được.
+luôn cho ra đúng tập dữ liệu này và mọi con số in trong sách đều tái lập được.
 
-Dữ liệu đã được gài sẵn bốn loại lỗi mà một bộ dữ liệu thật thường mắc: giá trị thiếu, giá trị ngoại
+Dữ liệu đã được gài sẵn bốn loại lỗi mà một tập dữ liệu thật thường mắc: giá trị thiếu, giá trị ngoại
 lai, định dạng không nhất quán và dòng trùng lặp. Chương 2 tìm ra chúng, chương 3 xử lý chúng.
 
 ## Thứ tự chạy
